@@ -2,8 +2,6 @@
 
 Live tracker for TV screens, A0 snapper frames, N-Line displays and billboards across HASA dealerships, for the "Progress. Driven by Hyundai" KV rollout.
 
-- **View:** open the GitHub Pages link. Anyone with the link can view.
-- **Edit:** click **🔑 Connect to edit** and paste a GitHub fine-grained token with *Contents: read and write* on this repo only. The key is stored in that browser only.
-- **Data:** `data/state.json` (every save is a commit, so the history is the audit trail).
-- **Proofs:** `proofs/<dealer>/` (photos are resized before upload).
-- **Excel:** Download Excel builds a workbook with dropdowns and a regional summary.
+- **This repo holds the page only.** All data, monthly archives and proof photos live in a private Supabase project.
+- **Anyone with the link** sees the summary: pie charts, regional and rollout progress, monthly history and dealer status.
+- **Editor login** (email and password) unlocks the full dealer detail, asset audits, photos, Excel export and editing.

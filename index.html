@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 /* VOICE: quiet operations console — sleek, dark, monotone; data first, nothing shouts.
    IDEA: the dealer-floor rollout board as a premium control-room screen, one row per showroom.
@@ -84,7 +85,7 @@ tr.h-g td:nth-child(-n+2){background:#18201b}tr.h-a td:nth-child(-n+2){backgroun
 td select.c-g,td input.c-g{background:#34c27a24!important;border-color:#2e7d55!important;color:#c3f0d6!important}td select.c-a,td input.c-a{background:#d9a4412a!important;border-color:#8a6d2f!important;color:#f5d798!important}td select.c-r,td input.c-r{background:#df615028!important;border-color:#a3473b!important;color:#f6b5ab!important}
 td select option{background:#16171a;color:#ececee}
 td input[type=number]{max-width:56px;text-align:center;-moz-appearance:textfield}td input[type=number]::-webkit-inner-spin-button{opacity:.4}
-.rohint{display:none}body.ro .rohint{display:block}
+body.public [data-view]{display:none}
 #eh.on{border-color:var(--acc);color:var(--acc)}
 td select,td input{min-height:34px;font-size:13.5px;padding:0 6px;background:transparent}
 td select{padding-right:4px}
@@ -192,7 +193,7 @@ body:not(.public) #dlist{display:none}
   <button class="pri" id="xl" type="button">Download Excel</button>
   <button id="add" type="button">Add dealer</button>
   <button id="pw" type="button">Proof preview</button>
-  <button id="key" type="button">🔑 Connect to edit</button>
+  <button id="key" type="button" class="pri">🔒 Login</button>
   <button id="mon" type="button">📅 Month</button>
   <label class="dlset">Deadline <input type="date" id="deadline"></label>
   <span class="save" id="save">Loading…</span>
@@ -243,7 +244,6 @@ body:not(.public) #dlist{display:none}
  </div>
  <datalist id="ownlist"></datalist>
  <div class="hleg"><span><i style="background:#34c27a"></i>All items aligned</span><span><i style="background:#d9a441"></i>Briefed, some items open</span><span><i style="background:#df6150"></i>Outstanding, no follow-up in 14+ days</span><span><i style="background:#3a3f47"></i>Not started</span></div>
- <p class="rohint note" style="margin:0 0 10px">Your changes save on this device only. Log in to save them for everyone.</p>
  <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr>
   <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th>
  </tr></thead><tbody id="rows"></tbody></table></div>
@@ -275,17 +275,17 @@ body:not(.public) #dlist{display:none}
  <div class="df"><span></span><span style="display:flex;gap:10px"><button type="button" id="catc">Cancel</button><button class="pri" type="submit">Save list</button></span></div>
 </form></dialog>
 <dialog id="kd"><form id="kf">
- <div class="dh"><h2>Editor login</h2><p>Anyone with the link sees the summary. Log in to see the full dealer detail, audits and photos, and to make changes. Your key stays on this device only.</p></div>
+ <div class="dh"><h2>Editor login</h2><p>Anyone with the link sees the summary. Log in to see the full dealer detail, audits and photos, and to make changes.</p></div>
  <div class="form">
-  <label class="full">Your name (shown on saves)<input name="uname" autocomplete="off" data-lpignore="true" data-1p-ignore required></label>
-  <label class="full">GitHub access key (fine-grained token: Contents read and write, this repo only)<input name="token" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore style="-webkit-text-security:disc" required></label>
+  <label class="full">Email<input name="email" type="email" autocomplete="username" required></label>
+  <label class="full">Password<input name="password" type="password" autocomplete="current-password" required></label>
   <p class="note full" id="kmsg" style="margin:0"></p>
  </div>
- <div class="df"><button type="button" id="kout">Log out on this device</button><span style="display:flex;gap:10px"><button type="button" id="kc">Cancel</button><button class="pri" type="submit">Log in</button></span></div>
+ <div class="df"><span></span><span style="display:flex;gap:10px"><button type="button" id="kc">Cancel</button><button class="pri" type="submit">Log in</button></span></div>
 </form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script id="state" type="application/json">{"v":1,"settings":{"deadline":"2027-01-31"},"dealers":[{"id":"d02","region":"Gauteng East","branch":"Hyundai Benoni","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d03","region":"Gauteng East","branch":"Hyundai Airport","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d04","region":"Gauteng East","branch":"Hyundai Boksburg","screens":0,"a0":6,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d05","region":"Gauteng East","branch":"Hyundai East Rand","screens":1,"a0":12,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d06","region":"Gauteng East","branch":"Hyundai Meadowdale","screens":1,"a0":11,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d07","region":"Gauteng East","branch":"Hyundai Sandton","screens":2,"a0":7,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d08","region":"Gauteng East","branch":"Hyundai Sandton Central","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d09","region":"Gauteng East","branch":"Hyundai Woodmead","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d10","region":"Gauteng East","branch":"Hyundai Bedfordview","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d11","region":"Gauteng East","branch":"Hyundai Alberton","screens":0,"a0":6,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d12","region":"Gauteng East","branch":"Hyundai Germiston","screens":2,"a0":4,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d13","region":"Gauteng North","branch":"Hyundai Centurion","screens":1,"a0":0,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d14","region":"Gauteng North","branch":"Hyundai Hatfield","screens":1,"a0":12,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d15","region":"Gauteng North","branch":"Hyundai Silverlakes","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d16","region":"Gauteng North","branch":"Hyundai Wonderboom","screens":1,"a0":0,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d17","region":"Gauteng North","branch":"Hyundai Zambezi","screens":1,"a0":4,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d18","region":"Gauteng West","branch":"Hyundai The Glen","screens":2,"a0":4,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d19","region":"Gauteng West","branch":"Hyundai Roodepoort","screens":0,"a0":4,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d20","region":"Gauteng West","branch":"Hyundai Weltevredenpark","screens":1,"a0":4,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d21","region":"Gauteng West","branch":"Hyundai Midrand","screens":1,"a0":4,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d22","region":"Gauteng West","branch":"Hyundai Northcliff","screens":1,"a0":0,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d23","region":"Gauteng West","branch":"Hyundai Bryanston","screens":2,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d24","region":"Gauteng West","branch":"Hyundai Fourways","screens":2,"a0":4,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d25","region":"Gauteng West","branch":"Hyundai Strijdom Park","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d26","region":"KZN","branch":"Hyundai Pietermaritzburg","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d27","region":"KZN","branch":"Hyundai Umhlanga","screens":4,"a0":17,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"Prishen","contact":"","phone":"","email":"","reg":"Briefed","lastContact":"2026-11-27","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[{"d":"2026-11-27","t":"Register \u2192 Briefed"},{"d":"2026-11-27","t":"HQ owner \u2192 Prishen"},{"d":"2026-11-27","t":"TV count \u2192 4"},{"d":"2026-11-27","t":"A0 posters \u2192 Service & parts offer"},{"d":"2026-11-27","t":"Billboard \u2192 No"},{"d":"2026-11-27","t":"TV content \u2192 Briefed \u2013 pending"},{"d":"2026-11-27","t":"N-Line vehicle \u2192 Tucson N Line"}],"ownerSet":true,"a0Type":"Service & parts offer","bbHas":"No","tvSt":"Briefed \u2013 pending","nlVeh":"Tucson N Line","tvAd":"","a0Ad":"","bbAd":"","proofs":[]},{"id":"d28","region":"KZN","branch":"Hyundai Ethekwini","screens":1,"a0":14,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d29","region":"KZN","branch":"Hyundai West","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d30","region":"KZN","branch":"Hyundai Hillcrest","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d31","region":"KZN","branch":"Hyundai Pinetown","screens":2,"a0":17,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d32","region":"KZN","branch":"Hyundai Springfield","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d33","region":"KZN","branch":"Hyundai Durban Central","screens":2,"a0":7,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d34","region":"KZN","branch":"Hyundai Amanzimtoti","screens":2,"a0":3,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d35","region":"KZN","branch":"Hyundai Richards Bay","screens":0,"a0":1,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d36","region":"Western Cape","branch":"Hyundai Somerset West","screens":3,"a0":0,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d37","region":"Western Cape","branch":"Hyundai Plumstead","screens":1,"a0":12,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d38","region":"Western Cape","branch":"Hyundai Bellville","screens":2,"a0":0,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d39","region":"Western Cape","branch":"Hyundai N1 City","screens":1,"a0":0,"nline":1,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d40","region":"Western Cape","branch":"Hyundai Cape Town","screens":0,"a0":2,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d41","region":"Western Cape","branch":"Hyundai Foreshore","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d42","region":"Western Cape","branch":"Hyundai Tygervalley","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d43","region":"Western Cape","branch":"Hyundai Stellenbosch","screens":1,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d44","region":"Western Cape","branch":"Hyundai Milnerton","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d45","region":"Western Cape","branch":"Hyundai Paarl","screens":null,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"Source file had a broken formula for screens - confirm count with dealer.","log":[]},{"id":"d46","region":"Western Cape","branch":"Hyundai Table View","screens":0,"a0":0,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]},{"id":"d47","region":"Western Cape","branch":"Hyundai Brackenfell","screens":1,"a0":3,"nline":0,"bb":null,"bbType":"","bbSize":"","owner":"","contact":"","phone":"","email":"","reg":"Not contacted","lastContact":"","followUp":"","screensSt":"Not set up","poster":"Not started","billboard":"Not started","posterCost":null,"bbCost":null,"otherCost":null,"notes":"","log":[]}],"updated":"2026-11-27T04:04:30.000Z","updatedBy":"Aubrey"}</script>
+<script id="state" type="application/json">{"v":1,"settings":{"deadline":"2027-01-31"},"dealers":[],"month":"2026-11","history":[]}</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -444,39 +444,38 @@ function filters(){
 }
 function all(){applyCatalog();applyMode();summary();filters();list();wall();historyRender()}
 
-/* saving: the GitHub repo is the shared store (data/state.json + proofs/) */
-let timer=null,pending=false,dialogOpen=false,base=S.updated||'',gsha=null;
+/* saving: Supabase holds the data; only the signed-in editor can read the full tracker or write */
+let timer=null,pending=false,dialogOpen=false,base='',EDIT=false,USER=null,KEY=null,ENAME='';
 const st=t=>$('#save').textContent=t;
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3600)};
-const GH=(()=>{const h=location.hostname,seg=location.pathname.split('/').filter(Boolean);if(!/\.github\.io$/.test(h)||!seg.length)return null;
- const dir=seg.slice(1).filter(x=>!/\.html?$/i.test(x));return{owner:h.split('.')[0],repo:seg[0],pre:dir.length?dir.join('/')+'/':''}})();
-let KEY=null;try{KEY=JSON.parse(localStorage.getItem('dbat-gh')||'null')}catch(e){}
-const canEdit=()=>!!(GH&&KEY&&KEY.token);
-const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
-async function api(path,opt={},abs){const r=await fetch(abs||`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`,{method:opt.method||'GET',body:opt.body,cache:'no-store',
- headers:Object.assign({Accept:'application/vnd.github+json'},KEY&&KEY.token?{Authorization:'Bearer '+KEY.token}:{},opt.body?{'Content-Type':'application/json'}:{})});
- if(!r.ok){const er=new Error('GitHub '+r.status);er.status=r.status;throw er}return r.status===204?null:r.json()}
-const DATA=()=>GH.pre+'data/state.json';
-function touch(){if(typeof LIVE!=='undefined'&&LIVE)return;pending=true;if(!canEdit()){S.updated=new Date().toISOString();try{localStorage.setItem('dbat-local',JSON.stringify({base,S}))}catch(e){}pending=false;st(GH?'Saved on this device · 🔒 Login to share with the team':'Saved on this device');list();return}st('Unsaved changes…');clearTimeout(timer);timer=setTimeout(save,1500)}
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3800)};
+const SB=window.supabase?window.supabase.createClient('https://xjsryrqeebdiixbwvbwj.supabase.co','sb_publishable_rrLIwbnJiHGRCUcuD-XTeQ_dGazkLnS',{auth:{persistSession:true,autoRefreshToken:true}}):null;
+const canEdit=()=>EDIT;
+const NAME=()=>USER?(ENAME||(USER.user_metadata&&USER.user_metadata.name)||USER.email.split('@')[0]):'';
+const PUBK=['id','region','branch','screens','a0','nline','reg','lastContact','a0Type','bbHas','tvSt','nlVeh'];
+function sanitize(s){const o={v:1,month:s.month,history:s.history||[],updated:s.updated,settings:{deadline:s.settings.deadline,catalog:s.settings.catalog,labels:s.settings.labels||{}}};
+ o.dealers=s.dealers.map(d=>{const x={};PUBK.forEach(k=>{if(d[k]!==undefined)x[k]=d[k]});if(d.assets){x.assets={};for(const k in d.assets)x.assets[k]=d.assets[k].map(a=>({c:a.c||'',m:a.m||''}))}x.proofs=[];x.log=[];return x});return o}
+function touch(){if(LIVE||!canEdit())return;pending=true;st('Unsaved changes…');clearTimeout(timer);timer=setTimeout(save,1200)}
 async function save(){
- if($('#dlg').open||$('#vw').open||!canEdit()||(typeof LIVE!=='undefined'&&LIVE))return;
+ if($('#dlg').open||$('#vw').open||!canEdit()||LIVE)return;
  pending=false;st('Saving…');
  try{
-  let remote=null;try{const j=await api(DATA());gsha=j.sha;remote=JSON.parse(unb64(j.content))}catch(er){if(er.status!==404)throw er;gsha=null}
-  if(remote&&(remote.updated||'')!==base){S=migrate(remote);base=remote.updated||'';all();st('Reloaded latest');toast(`${remote.updatedBy||'Someone'} saved changes first. Their version is now showing; please redo your last change.`);return}
-  S.updated=new Date().toISOString();S.updatedBy=KEY.name||'';
-  const j=await api(DATA(),{method:'PUT',body:JSON.stringify({message:`Tracker update by ${KEY.name||'editor'}`,content:b64(JSON.stringify(S,null,1)),sha:gsha||undefined})});
-  gsha=j.content.sha;base=S.updated;st('All changes saved to GitHub');list();
- }catch(er){if(er.status===401||er.status===403){st('Access key rejected or read-only. Reconnect with 🔑')}else{st('Save failed, retrying…');timer=setTimeout(save,6000)}}
+  const {data:row,error:e1}=await SB.from('tracker_state').select('updated:data->>updated,updated_by').eq('id',1).maybeSingle();if(e1)throw e1;
+  if(row&&(row.updated||'')!==base){await loadFull();st('Reloaded latest');toast(`${row.updated_by||'Someone'} saved changes first. Their version is now showing; please redo your last change.`);return}
+  S.updated=new Date().toISOString();S.updatedBy=NAME();const now=new Date().toISOString();
+  const {error:e2}=await SB.from('tracker_state').upsert({id:1,data:S,updated_at:now,updated_by:NAME()});if(e2)throw e2;
+  const {error:e3}=await SB.from('public_summary').upsert({id:1,data:sanitize(S),updated_at:now});if(e3)throw e3;
+  base=S.updated;st('All changes saved');list();
+ }catch(er){if(er&&/JWT|auth|permission|401|403/i.test(er.message||'')){st('Your login expired. Log in again.');EDIT=false;applyRO()}else{st('Save failed, retrying…');timer=setTimeout(save,6000)}}
 }
-function applyRO(){const ro=!canEdit();document.body.classList.toggle('ro',ro);$('#key').textContent=canEdit()?`🔓 Editing as ${KEY.name||'editor'}`:'🔒 Login';$('#key').classList.toggle('pri',!canEdit());if(typeof applyMode==='function')applyMode()}
-(async()=>{applyRO();if(!GH){st('Preview: open the GitHub Pages link to save');return}
- st('Loading latest…');
- try{let r=null;if(canEdit()){const j=await api(DATA());gsha=j.sha;r=JSON.parse(unb64(j.content))}else{const x=await fetch('data/state.json?t='+Date.now(),{cache:'no-store'});if(x.ok)r=await x.json()}
-  if(r){S=migrate(r);base=r.updated||'';all()}
-  if(!canEdit()){try{const l=JSON.parse(localStorage.getItem('dbat-local')||'null');if(l&&l.S&&(l.base||'')===base){S=migrate(l.S);all();st('Showing changes saved on this device · 🔒 Login to share them')}}catch(e){}}}
- catch(er){if(er.status===401)toast('Your access key was rejected. Reconnect with 🔑')}
- if(!$('#save').textContent.startsWith('Showing'))st(canEdit()?(S.updated?'Up to date':'Connected'):'Summary view · 🔒 Login for detail')})();
+async function loadPublic(){const {data}=await SB.from('public_summary').select('data').eq('id',1).maybeSingle();if(data&&data.data){S=migrate(data.data);all()}}
+async function loadFull(){const {data,error}=await SB.from('tracker_state').select('data').eq('id',1).maybeSingle();if(error||!data)return false;S=migrate(data.data);base=S.updated||'';all();return true}
+async function checkEditor(){const {data,error}=await SB.rpc('is_editor');const ok=!error&&data===true;if(ok){try{const r=await SB.from('editors').select('name').eq('email',USER.email.toLowerCase()).maybeSingle();ENAME=r.data&&r.data.name?r.data.name.split(' ')[0]:''}catch(e){}}return ok}
+function applyRO(){document.body.classList.toggle('ro',!canEdit());$('#key').textContent=canEdit()?`🔓 ${NAME()} · Log out`:'🔒 Login';$('#key').classList.toggle('pri',!canEdit());KEY=canEdit()?{name:NAME()}:null;if(typeof applyMode==='function')applyMode()}
+(async()=>{applyRO();if(!SB){st('Could not reach the database. Check your connection.');return}st('Loading…');
+ try{const {data:{session}}=await SB.auth.getSession();USER=session&&session.user;
+  if(USER&&await checkEditor()){EDIT=true;applyRO();await loadFull();st('Logged in · changes save automatically')}
+  else{EDIT=false;applyRO();await loadPublic();st('Summary view · 🔒 Login for detail')}}
+ catch(er){st('Could not load the tracker. Refresh to try again.')}})();
 
 
 /* table edits */
@@ -532,15 +531,13 @@ $('#df').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(
 $('#del').addEventListener('click',()=>{if(!delArm){delArm=true;$('#del').textContent='Click again to delete';return}
  S.dealers=S.dealers.filter(d=>d!==cur);pending=true;closeD();all();toast('Dealer removed')});
 $('#add').addEventListener('click',()=>openD(null));
-$('#key').addEventListener('click',()=>{if(!GH){toast('Open the GitHub Pages link to connect');return}const f=$('#kf');f.elements.uname.value=KEY&&KEY.name||'';f.elements.token.value='';$('#kmsg').textContent=canEdit()?'This device is connected. Enter a new key to replace it.':'';$('#kout').style.display=canEdit()?'':'none';$('#kd').showModal()});
+$('#key').addEventListener('click',async()=>{if(canEdit()){await SB.auth.signOut();USER=null;EDIT=false;applyRO();await loadPublic();st('Logged out · summary view');return}$('#kmsg').textContent='';$('#kf').reset();$('#kd').showModal()});
 $('#kc').addEventListener('click',()=>$('#kd').close());
-$('#kout').addEventListener('click',()=>{KEY=null;try{localStorage.removeItem('dbat-gh')}catch(e){}$('#kd').close();applyRO();list();st('Summary view · 🔒 Login for detail')});
-$('#kf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,k={name:f.elements.uname.value.trim(),token:f.elements.token.value.trim()};$('#kmsg').textContent='Checking key…';
- try{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+k.token},cache:'no-store'});
-  if(!r.ok)throw 0;const j=await r.json();if(!(j.permissions&&j.permissions.push)){$('#kmsg').textContent='That key can read but not write. Give it Contents: read and write on this repo.';return}
-  KEY=k;try{localStorage.setItem('dbat-gh',JSON.stringify(k))}catch(x){}$('#kd').close();applyRO();list();
-  const x=await api(DATA()).catch(()=>null);if(x){gsha=x.sha;const r2=JSON.parse(unb64(x.content));S=migrate(r2);base=r2.updated||'';all()}let l=null;try{l=JSON.parse(localStorage.getItem('dbat-local')||'null')}catch(z){}if(l&&l.S&&(l.base||'')===base){S=migrate(l.S);all();pending=true;await save();try{localStorage.removeItem('dbat-local')}catch(z){}toast('Connected. Your device changes are now shared with the team.');return}st('Connected · edits save to GitHub');toast('Logged in. Full detail unlocked and your edits save for everyone.')}
- catch(x){$('#kmsg').textContent='GitHub rejected that key. Check it is correct and not expired.'}});
+$('#kf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;$('#kmsg').textContent='Logging in…';
+ const {data,error}=await SB.auth.signInWithPassword({email:f.elements.email.value.trim(),password:f.elements.password.value});
+ if(error){$('#kmsg').textContent='Email or password not recognised.';return}
+ USER=data.user;if(!(await checkEditor())){await SB.auth.signOut();USER=null;$('#kmsg').textContent='This account is not on the editor list.';return}
+ EDIT=true;$('#kd').close();applyRO();await loadFull();st('Logged in · changes save automatically');toast('Logged in. Full detail unlocked.')});
 /* resizable columns: drag the line at a header's right edge, or focus it and use the arrow keys */
 const COLW=[160,110,62,62,62,140,130,140,200,120,160,160,200];
 let CW=null;try{CW=JSON.parse(localStorage.getItem('dbat-cw')||'null')}catch(e){}
@@ -585,13 +582,9 @@ function monthStats(D){const sum=k=>D.reduce((a,d)=>a+(+d[k]||0),0),pct=(x,y)=>y
  return{dealers:D.length,confirmed:D.filter(d=>d.reg==='Confirmed').length,aligned:D.filter(d=>health(d)[0]==='g').length,tv,a0,nl,
   a0kv:pct(a0kv,a0),tvLoaded:pct(D.filter(d=>d.tvSt===LOADED).reduce((x,d)=>x+(+d.screens||0),0),tv),nlSet:pct(D.filter(d=>d.nlVeh).reduce((x,d)=>x+(+d.nline||0),0),nl),
   audited:pct(seen,tot),proofs:D.reduce((x,d)=>x+(d.proofs||[]).filter(p=>!p.month||p.month===S.month).length,0)}}
-async function putArchive(m,snap){if(!canEdit()){$('#key').click();throw new Error('connect')}const path=GH.pre+`data/archive/${m}.json`;let sha;try{sha=(await api(path)).sha}catch(e){}
- await api(path,{method:'PUT',body:JSON.stringify({message:`Archive ${m} (closed by ${KEY.name||'editor'})`,content:b64(JSON.stringify(snap)),sha})});ARCH[m]=snap}
+async function putArchive(m,snap){if(!canEdit()){$('#key').click();throw new Error('login')}const {error}=await SB.from('month_archives').upsert({month:m,snapshot:snap,stats:monthStats(snap.dealers),closed_by:NAME(),closed_at:new Date().toISOString()});if(error)throw error;ARCH[m]=snap}
 const ARCH={};
-async function getArchive(m){if(ARCH[m])return ARCH[m];let s=null;
- try{if(canEdit()){const j=await api(GH.pre+`data/archive/${m}.json`);s=JSON.parse(unb64(j.content))}}catch(e){}
- if(!s){for(const u of[`data/archive/${m}.json?t=${Date.now()}`,`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/HEAD/${GH.pre}data/archive/${m}.json`]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){s=await r.json();break}}catch(e){}}}
- if(s)ARCH[m]=s;return s}
+async function getArchive(m){if(ARCH[m])return ARCH[m];if(!canEdit())return null;const {data}=await SB.from('month_archives').select('snapshot').eq('month',m).maybeSingle();if(data)ARCH[m]=data.snapshot;return ARCH[m]||null}
 let LIVE=null,closeArm=false;
 function historyRender(){const H=S.history||[];const live=monthStats(LIVE?LIVE.dealers:S.dealers);
  const rows=[...H.map(h=>({m:h.m,s:h.stats,arch:true})),...(LIVE?[]:[{m:S.month,s:live,arch:false}])];
@@ -620,9 +613,13 @@ $('#catf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ls=
 /* proofs */
 const KN=Object.fromEntries(KINDS);
 const AD={tv:['tvSt','tvAd'],a0:['a0Type','a0Ad'],bb:['bbHas','bbAd'],nl:['nlVeh','']};
-const LOCAL={};
-const rawU=p=>`https://raw.githubusercontent.com/${GH?GH.owner:''}/${GH?GH.repo:''}/HEAD/${GH?GH.pre:''}${p.id.split('/').map(encodeURIComponent).join('/')}`;
-const media=(p,big)=>{const u=LOCAL[p.id]||p.id.split('/').map(encodeURIComponent).join('/');return /^video\//.test(p.ct)?`<video src="${u}" ${big?'controls playsinline':'muted preload="metadata"'}></video>`:/pdf/.test(p.ct)?`<span>${big?`<a href="${u}" style="color:#8fd3ff">Open PDF: ${esc(p.name)}</a>`:'PDF'}</span>`:`<img src="${u}" alt="${esc(p.name)}" loading="lazy" data-raw="${esc(GH?rawU(p):'')}" onerror="if(this.dataset.raw&&this.src!==this.dataset.raw){this.src=this.dataset.raw}else{this.replaceWith(document.createTextNode('Image unavailable'))}">`};
+const LOCAL={},SIGNED={};
+const spath=p=>String(p.id).replace(/^sb:/,'');
+const media=(p,big)=>{const u=LOCAL[p.id]||SIGNED[spath(p)]||'';return /^video\//.test(p.ct)?`<video src="${u}" ${big?'controls playsinline':'muted preload="metadata"'}></video>`:/pdf/.test(p.ct)?`<span>${big?`<a href="${u}" style="color:#8fd3ff">Open PDF: ${esc(p.name)}</a>`:'PDF'}</span>`:`<img src="${u}" alt="${esc(p.name)}" loading="lazy" data-sp="${esc(spath(p))}" onerror="if(this.getAttribute('src'))this.replaceWith(document.createTextNode('Image unavailable'))">`};
+let hyT=null;async function hydrate(){const els=[...document.querySelectorAll('[data-sp]')].filter(x=>!x.getAttribute('src'));if(!els.length||!canEdit())return;
+ const need=[...new Set(els.map(x=>x.dataset.sp))].filter(p=>!SIGNED[p]);if(need.length){const {data}=await SB.storage.from('proofs').createSignedUrls(need,3600);(data||[]).forEach(r=>{if(r.signedUrl)SIGNED[r.path]=r.signedUrl})}
+ els.forEach(x=>{const u=SIGNED[x.dataset.sp];if(u)x.setAttribute('src',u)})}
+new MutationObserver(()=>{clearTimeout(hyT);hyT=setTimeout(hydrate,60)}).observe(document.body,{childList:true,subtree:true});
 
 function ptiles(d){const el=$('#ptiles');if(!el)return;if(!d){el.innerHTML='<p class="empty" style="grid-column:1/-1">Save the dealer first, then add proofs.</p>';return}
  el.innerHTML=KINDS.map(([k,l])=>{const P=d.proofs.filter(p=>p.k===k),last=P[P.length-1];return `<button type="button" class="ptile" data-k="${k}"><div class="th">${last?media(last):'No proof yet'}</div><b>${esc(l)}</b><small>${P.length?P.length+' proof'+(P.length>1?'s':'')+' · Preview':'Add proof'}</small></button>`}).join('')}
@@ -638,7 +635,7 @@ function renderV(){const d=S.dealers.find(x=>x.id===V.id);if(!d)return;const P=d
  const [sf,af]=AD[V.k];
  $('#vcap').innerHTML=`${p&&p.asset?`<b>${esc(p.asset)}</b> · `:''}<b>${esc(KN[V.k])}:</b> ${esc(d[sf]||'')}${d[af]?` · <b>${V.k==='nl'?'Vehicle':'Advert'}:</b> ${esc(d[af])}`:''}${p?` · uploaded ${esc(fmtD(p.d))} · ${esc(p.name)} · ${V.i+1} of ${P.length}`:''}`;
  $('#vthumbs').innerHTML=P.map((x,i)=>`<button type="button" data-i="${i}" class="${i===V.i?'on':''}" aria-label="Proof ${i+1}">${media(x)}</button>`).join('');
- $('#drop').style.display=GH?'':'none';$('#vdel').style.display=canEdit()&&p?'':'none';vdelArm=false;$('#vdel').textContent='Delete this proof';
+ $('#drop').style.display=canEdit()?'':'none';$('#vdel').style.display=canEdit()&&p?'':'none';vdelArm=false;$('#vdel').textContent='Delete this proof';
  $('#dmsg').textContent=PA?`Drop the photo for ${PA} here`:`Drop ${KN[V.k]} photos or a short video here`;
  $('#vprev').disabled=V.i<=0;$('#vnext').disabled=V.i>=P.length-1}
 $('#vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;V.k=b.dataset.k;V.i=1e9;renderV()});
@@ -653,26 +650,25 @@ async function shrink(f){if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)&&/^imag
  if(f.type==='image/gif'||f.size<1.5e6)return f;
  try{const b=await createImageBitmap(f),s=Math.min(1,2000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch(e){return f}}
-const toB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
-async function upload(files){if(!canEdit()){toast('Proof photos are stored on GitHub. Connect your access key first.');$('#key').click();return}
+async function upload(files){if(!canEdit()){toast('Log in to upload proof photos.');$('#key').click();return}
  const d=S.dealers.find(x=>x.id===V.id);let n=0;files=[...files];
  for(const f of files){n++;$('#dmsg').textContent=`Uploading ${n} of ${files.length}…`;
   try{if(!/^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm)|application\/pdf)$/.test(f.type)){toast(`${f.name}: use JPG, PNG, WebP, MP4 or PDF`);continue}
    const b=await shrink(f);if(b.size>20e6){toast(`${f.name} is over 20 MB`);continue}
    const ext=(b.type==='image/jpeg'?'jpg':(b.type.split('/')[1]||'bin')).replace('jpeg','jpg');
-   const rel=`proofs/${d.id}/${Date.now()}-${PA||V.k}-${(f.name||'proof').replace(/\.[^.]+$/,'').replace(/[^a-z0-9-]+/gi,'-').slice(0,40)}.${ext}`;
-   await api(GH.pre+rel,{method:'PUT',body:JSON.stringify({message:`Proof: ${d.branch} · ${KN[V.k]} (by ${KEY.name||'editor'})`,content:await toB64(b)})});
-   LOCAL[rel]=URL.createObjectURL(b);
-   d.proofs.push({id:rel,k:V.k,name:f.name||'proof',ct:b.type,d:today(),by:KEY.name||'',month:S.month,asset:PA||''});logTo(d,`Proof added: ${KN[V.k]}`);pending=true;V.i=1e9}
-  catch(er){toast(er.status===401||er.status===403?'Access key rejected. Reconnect with 🔑':`Could not upload ${f.name}`)}}
- $('#dmsg').textContent=`Drop ${KN[V.k]} photos or a short video here`;renderV();summary()}
+   const path=`${d.id}/${S.month}/${Date.now()}-${PA||V.k}-${(f.name||'proof').replace(/\.[^.]+$/,'').replace(/[^a-z0-9-]+/gi,'-').slice(0,40)}.${ext}`;
+   const {error}=await SB.storage.from('proofs').upload(path,b,{contentType:b.type||'image/jpeg',upsert:false});if(error)throw error;
+   const id='sb:'+path;LOCAL[id]=URL.createObjectURL(b);
+   d.proofs.push({id,k:V.k,name:f.name||'proof',ct:b.type,d:today(),by:NAME(),month:S.month,asset:PA||''});logTo(d,`Proof added: ${PA||KN[V.k]}`);pending=true;V.i=1e9}
+  catch(er){toast(`Could not upload ${f.name}`)}}
+ $('#dmsg').textContent=PA?`Drop the photo for ${PA} here`:`Drop ${KN[V.k]} photos or a short video here`;renderV();summary()}
 $('#vf').addEventListener('change',e=>{upload(e.target.files);e.target.value=''});
 const dz=$('#drop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('hot')}));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('hot')}));
 dz.addEventListener('drop',e=>{if(e.dataTransfer.files.length)upload(e.dataTransfer.files)});
 $('#vdel').addEventListener('click',async()=>{if(!vdelArm){vdelArm=true;$('#vdel').textContent='Click again: deletes permanently';return}
  const d=S.dealers.find(x=>x.id===V.id),P=d.proofs.filter(p=>p.k===V.k),p=P[V.i];if(!p)return;
- try{const x=await api(GH.pre+p.id);await api(GH.pre+p.id,{method:'DELETE',body:JSON.stringify({message:`Remove proof: ${d.branch}`,sha:x.sha})})}catch(er){if(er.status!==404){toast('Could not delete that proof');return}}
+ {const {error}=await SB.storage.from('proofs').remove([spath(p)]);if(error){toast('Could not delete that proof');return}}
  d.proofs=d.proofs.filter(x=>x!==p);logTo(d,`Proof removed: ${KN[V.k]}`);pending=true;renderV();summary()});
 function wall(){const all=[];S.dealers.forEach(d=>(d.proofs||[]).forEach(p=>all.push([d,p])));
  $('#chips').innerHTML=[['','All'],...KINDS].map(([k,l])=>`<button type="button" data-w="${k}" class="${k===wk?'on':''}">${esc(l)} (${all.filter(([,p])=>!k||p.k===k).length})</button>`).join('');
