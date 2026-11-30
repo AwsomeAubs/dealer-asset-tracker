@@ -194,6 +194,10 @@ select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!importa
 .rgclick{cursor:pointer;border-radius:10px;padding-inline:6px}.rgclick:hover{background:#ffffff0a}.rgclick.on{background:#1a8cff1a}.rgclick[aria-disabled]{cursor:default}.rgclick[aria-disabled]:hover{background:none}
 .dlist3{display:flex;flex-wrap:wrap;gap:6px;padding:6px 6px 10px 22px}.ddeal{display:inline-flex;gap:10px;align-items:center;min-height:34px;font-size:13px}.ddeal small{font-variant-numeric:tabular-nums}.ddeal.on{border-color:var(--acc)!important;color:#fff}
 .dreg .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}#dtablewrap[hidden]{display:none}
+body.public .regtop{display:none!important}body.public .reg{cursor:default}
+.regtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 0 10px}.regtop .pf.on{border-color:var(--acc)!important;color:#fff;background:#1a8cff33}.regtop .note{margin:0}
+.reg.on{background:#1a8cff1a;border-radius:10px;padding-inline:8px;margin-inline:-8px}.reg.on b{color:#bcdcff}
+.fchip{margin:0 0 10px;border-color:var(--acc)!important;color:#bcdcff}
 </style>
 </head>
 <body>
@@ -268,6 +272,7 @@ select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!importa
   <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="fod" style="min-height:20px;width:20px"> No follow-up in 14+ days</label>
  </div>
  <datalist id="ownlist"></datalist>
+ <div id="fchip"></div>
  <div class="hleg"><span><i style="background:#34c27a"></i>All items aligned</span><span><i style="background:#d9a441"></i>Briefed, some items open</span><span><i style="background:#df6150"></i>Outstanding, no follow-up in 14+ days</span><span><i style="background:#3a3f47"></i>Not started</span></div>
  <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr>
   <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th><th>Digital</th>
@@ -432,8 +437,8 @@ function summary(){
   ring('N-Line stands','nl',[...nlTop.slice(0,3).map(([v,c],i)=>[v,c,[G,'#2a9d64','#22804f'][i],1]),...(nlTop.length>3?[['Other vehicles',nlTop.slice(3).reduce((a,x)=>a+x[1],0),'#1d6b43',1]]:[]),['No vehicle set',nl-nlSet,GR,0]],nl,nlSet,'Champion vehicle on display this month')
  ].join('');
  const regs=[...new Set(D.map(d=>d.region))];
- $('#regions').innerHTML=regs.map(r=>{const g=D.filter(d=>d.region===r),c=g.filter(d=>d.reg==='Confirmed').length;
-  return `<div class="reg" data-r="${esc(r)}" title="Filter to ${esc(r)}"><b>${esc(r)}</b><div class="bar">${[['g',G,'All items aligned'],['a',A,'Briefed, some items open'],['r',RD,'Outstanding'],['none',GR,'Not started']].map(([k,c,l])=>{const x=g.filter(d=>health(d)[0]===k).length;return x?`<i style="width:${x/g.length*100}%;background:${c}" title="${l}: ${x}"></i>`:''}).join('')}</div><small><b style="color:var(--ink);font-weight:600">${Math.round(g.reduce((a,d)=>a+progress(d),0)/g.length*100)}%</b> progress · ${c}/${g.length} confirmed · ${g.reduce((a,d)=>a+(+d.screens||0),0)} TV · ${g.reduce((a,d)=>a+(+d.a0||0),0)} A0 · ${g.reduce((a,d)=>a+(+d.nline||0),0)} NL</small></div>`}).join('');
+ $('#regions').innerHTML=`<div class="regtop"><button type="button" class="pf ${F.r?'':'on'}" data-r="">All regions</button>${F.r?`<span class="note">Showing <b>${esc(F.r)}</b> in the table below</span>`:'<span class="note">Click a region to filter the dealer table</span>'}</div>`+regs.map(r=>{const g=D.filter(d=>d.region===r),c=g.filter(d=>d.reg==='Confirmed').length;
+  return `<div class="reg ${F.r===r?'on':''}" data-r="${esc(r)}" title="${F.r===r?'Click to show all regions':'Filter to '+esc(r)}"><b>${esc(r)}</b><div class="bar">${[['g',G,'All items aligned'],['a',A,'Briefed, some items open'],['r',RD,'Outstanding'],['none',GR,'Not started']].map(([k,c,l])=>{const x=g.filter(d=>health(d)[0]===k).length;return x?`<i style="width:${x/g.length*100}%;background:${c}" title="${l}: ${x}"></i>`:''}).join('')}</div><small><b style="color:var(--ink);font-weight:600">${Math.round(g.reduce((a,d)=>a+progress(d),0)/g.length*100)}%</b> progress · ${c}/${g.length} confirmed · ${g.reduce((a,d)=>a+(+d.screens||0),0)} TV · ${g.reduce((a,d)=>a+(+d.a0||0),0)} A0 · ${g.reduce((a,d)=>a+(+d.nline||0),0)} NL</small></div>`}).join('');
  $('#legend').innerHTML=[[G,'All items aligned'],[A,'Briefed, some items open'],[RD,'Outstanding, 14+ days'],[GR,'Not started']].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
  if($('#dgrid')){const HC={g:G,a:A,r:RD,none:GR};const L=D.map(d=>({d,h:health(d)[0],p:Math.round(progress(d)*100)})).sort((x,y)=>y.p-x.p||x.d.branch.localeCompare(y.d.branch));
   const act=L.filter(x=>x.h!=='none').length;$('#dlsum').textContent=`${act} active · ${L.length-act} not started`;
@@ -465,6 +470,7 @@ function list(){
  const q=F.q.toLowerCase();
  const L=S.dealers.filter(d=>(!F.r||d.region===F.r)&&(!F.s||d.reg===F.s)&&(!F.o||d.owner===F.o)&&(!F.h||health(d)[0]===F.h)&&(!F.od||overdue(d))&&(!q||[d.branch,d.contact,d.notes,d.email,d.owner,d.nlVeh,d.a0Ad].join(' ').toLowerCase().includes(q)));
  $('#rows').innerHTML=L.length?L.map(row).join(''):'<tr><td colspan="14" class="empty">No dealers match these filters.</td></tr>';
+ $('#fchip').innerHTML=F.r?`<button type="button" class="pf fchip" id="fclr">Showing: ${esc(F.r)} ✕</button>`:'';
  $('#ownlist').innerHTML=owners().map(o=>`<option value="${esc(o)}">`).join('');
  $('#foot').textContent=`Showing ${L.length} of ${S.dealers.length} dealers. Edit the TV, A0 and NL counts straight in the table; the charts update as you type. Click a dealer name for contacts, poster details, billboard details, proofs and the engagement log.${S.updated?' Last saved '+new Date(S.updated).toLocaleString('en-ZA',{dateStyle:'medium',timeStyle:'short'})+(S.updatedBy?' by '+S.updatedBy:'')+'.':''}`;
 }
@@ -523,8 +529,9 @@ $('#rows').addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(!f)
  tr.outerHTML=row(d);summary();if(f==='owner')filters();touch();
  if(f==='tvSt'&&d.tvSt===LOADED&&!d.proofs.some(p=>p.k==='tv'))toast('Marked as loaded. Add a photo of the screen with Add proof to close it off.')});
 $('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('[data-open]'))openD(tr.dataset.id);if(e.target.closest('[data-aud]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#audit');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-dig]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#digsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-pv]'))openV(tr.dataset.id)});
-$('#regions').addEventListener('click',e=>{const r=e.target.closest('.reg');if(!r)return;F.r=F.r===r.dataset.r?'':r.dataset.r;saveF();filters();list();$('#tbl').scrollIntoView({behavior:'smooth'})});
-[['#q','q','input'],['#fr','r','change'],['#fs','s','change'],['#fo','o','change'],['#fh','h','change']].forEach(([s,k,ev])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;saveF();list()}));
+$('#regions').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(!r)return;const v=r.dataset.r;F.r=v&&F.r!==v?v:'';saveF();summary();filters();list();if(F.r)$('#tblwrap').scrollIntoView({behavior:'smooth'})});
+$('#fchip').addEventListener('click',e=>{if(e.target.id==='fclr'){F.r='';saveF();summary();filters();list()}});
+[['#q','q','input'],['#fr','r','change',1],['#fs','s','change'],['#fo','o','change'],['#fh','h','change']].forEach(([s,k,ev,sm])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;saveF();if(sm)summary();list()}));
 $('#fod').addEventListener('change',e=>{F.od=e.target.checked;saveF();list()});
 $('#deadline').addEventListener('change',e=>{if(e.target.value){S.settings.deadline=e.target.value;summary();touch()}});
 
