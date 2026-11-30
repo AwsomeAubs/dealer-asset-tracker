@@ -177,6 +177,16 @@ body:not(.public) #dlist{display:none}
 .dch i{flex:none;width:10px;height:10px;border-radius:99px}.dch span{flex:1;display:grid;line-height:1.25}.dch b{font-weight:500;font-size:14px}.dch small{font-size:12px;color:var(--mut)}.dch em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
 .dch.h-g{border-color:#2e7d55}.dch.h-a{border-color:#8a6d2f}.dch.h-r{border-color:#a3473b}
 #key.pri{font-weight:600}
+
+body.public #digital{display:none!important}
+.dcard{border:1px solid #34507a;border-left:4px solid #3a3f47;border-radius:14px;padding:10px 12px;margin:8px 0;background:#ffffff06;display:grid;gap:8px}
+.dcard.c-r{border-left-color:#df6150}.dcard.c-a{border-left-color:#d9a441}.dcard.c-g{border-left-color:#34c27a}
+.dcard label{display:grid;gap:4px;font-size:12.5px;color:var(--mut)}.dcard textarea{min-height:56px;font-size:14px}.dcard input{font-size:14px}
+.dtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dtop select{min-height:36px;font-size:13.5px}.ddates{font-size:12.5px;color:var(--mut)}
+.dbtns{display:flex;gap:8px;justify-content:flex-end}
+select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!important;color:#f6b5ab!important}.pf.aud.c-r{border-color:#a3473b;color:#f6b5ab;background:#df61501f}
+.dtab td.wrap{white-space:normal;min-width:200px;max-width:340px}.dtab td,.dtab th{vertical-align:top}.dtab select{min-height:34px;font-size:13px}
+#btxt{font:13.5px/1.5 ui-monospace,Menlo,monospace;min-height:240px}
 </style>
 </head>
 <body>
@@ -226,6 +236,12 @@ body:not(.public) #dlist{display:none}
   <div id="hist"></div>
   <p class="note">Closing a month saves a frozen copy of every dealer, asset, status and proof list, then starts the next month with everything carried over, so you only update what changed. Archived months open read-only.</p>
  </section>
+
+ <section class="panel" style="margin-top:16px" id="digital">
+  <h2><span data-lab="h-dig">Digital support requests</span></h2>
+  <div class="actions" style="margin:0 0 12px;justify-content:space-between"><div class="chips" id="dchips"></div><button type="button" class="pri" id="dbriefall">Brief Digital team on pending</button></div>
+  <div class="scroll" style="max-height:60vh"><table class="ht dtab"><thead><tr><th>Dealer</th><th>Raised</th><th>Category</th><th>Need / challenge</th><th>DP request / wish</th><th>Status</th><th>Briefed</th></tr></thead><tbody id="digrows"></tbody></table></div>
+ </section>
  <section class="panel" style="margin-top:16px" id="proofwall">
   <h2><span data-lab="h-proof">Proof of execution</span> <span id="pcount"></span></h2>
   <div class="chips" id="chips"></div>
@@ -245,7 +261,7 @@ body:not(.public) #dlist{display:none}
  <datalist id="ownlist"></datalist>
  <div class="hleg"><span><i style="background:#34c27a"></i>All items aligned</span><span><i style="background:#d9a441"></i>Briefed, some items open</span><span><i style="background:#df6150"></i>Outstanding, no follow-up in 14+ days</span><span><i style="background:#3a3f47"></i>Not started</span></div>
  <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr>
-  <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th>
+  <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th><th>Digital</th>
  </tr></thead><tbody id="rows"></tbody></table></div>
  <p class="note" id="foot"></p>
 </div></main>
@@ -274,6 +290,14 @@ body:not(.public) #dlist{display:none}
  </div>
  <div class="df"><span></span><span style="display:flex;gap:10px"><button type="button" id="catc">Cancel</button><button class="pri" type="submit">Save list</button></span></div>
 </form></dialog>
+<dialog id="bd">
+ <div class="dh"><h2>Brief for the Digital team</h2><p id="bcount"></p></div>
+ <div class="form">
+  <label class="full">Digital team email (saved for next time)<input id="bto" type="email" placeholder="e.g. digital@hyundai.co.za" autocomplete="off"></label>
+  <label class="full">Brief<textarea id="btxt" rows="12"></textarea></label>
+ </div>
+ <div class="df"><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="bcopy">Copy brief</button><a class="btn" id="bmail" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open as email</a></span><span style="display:flex;gap:10px"><button type="button" id="bclose">Close</button><button type="button" class="pri" id="bmark">Mark as briefed</button></span></div>
+</dialog>
 <dialog id="kd"><form id="kf">
  <div class="dh"><h2>Editor login</h2><p>Anyone with the link sees the summary. Log in to see the full dealer detail, audits and photos, and to make changes.</p></div>
  <div class="form">
@@ -317,7 +341,7 @@ function migrate(s){
   if(d.bbHas===undefined)d.bbHas=d.bb>0?'Yes':d.bb===0?'No':'';
   if(d.tvSt===undefined)d.tvSt=['Uploaded & live','Running'].includes(d.screensSt)?LOADED:['Downloaded','Content sent'].includes(d.screensSt)?'Content shared':d.screensSt==='No screen'?'No screen':'No action yet';
   if(d.nlVeh===undefined)d.nlVeh=NLV.includes(d.nlineVeh)?d.nlineVeh:'';
-  d.proofs=d.proofs||[];d.log=d.log||[];for(const k of['tvAd','a0Ad','bbAd','owner','lastContact'])d[k]=d[k]||'';d.assets=d.assets||{};
+  d.proofs=d.proofs||[];d.log=d.log||[];for(const k of['tvAd','a0Ad','bbAd','owner','lastContact'])d[k]=d[k]||'';d.assets=d.assets||{};d.digital=d.digital||[];
  }
  s.month=s.month||new Date().toISOString().slice(0,7);s.history=s.history||[];s.settings=s.settings||{};return s}
 migrate(S);
@@ -425,12 +449,13 @@ function row(d){const [h,ht]=health(d),od=overdue(d);
  <td><select data-f="tvSt" class="${cc('tvSt',d)}">${opts(TVS,d.tvSt)}</select></td>
  <td><select data-f="nlVeh" class="${cc('nlVeh',d)}">${opts(NLV,d.nlVeh)}</select></td>
  <td>${(()=>{const a=audit(d),n=a.tv.n+a.a0.n+a.nl.n;return n?`<button type="button" class="pf aud ${auditCls(a)}" data-aud title="Seen this month">TV ${a.tv.seen}/${a.tv.n} · A0 ${a.a0.seen}/${a.a0.n} · NL ${a.nl.seen}/${a.nl.n}</button>`:'<span class="empty">No assets</span>'})()}</td>
+ <td>${(()=>{const o=digOpen(d),s=(d.digital||[]).length-o;return o?`<button type="button" class="pf aud c-r" data-dig>${o} open</button>`:s?`<button type="button" class="pf aud c-g" data-dig>✓ ${s} solved</button>`:'<button type="button" class="pf" data-dig>+ Add</button>'})()}</td>
 </tr>`;
 }
 function list(){
  const q=F.q.toLowerCase();
  const L=S.dealers.filter(d=>(!F.r||d.region===F.r)&&(!F.s||d.reg===F.s)&&(!F.o||d.owner===F.o)&&(!F.h||health(d)[0]===F.h)&&(!F.od||overdue(d))&&(!q||[d.branch,d.contact,d.notes,d.email,d.owner,d.nlVeh,d.a0Ad].join(' ').toLowerCase().includes(q)));
- $('#rows').innerHTML=L.length?L.map(row).join(''):'<tr><td colspan="13" class="empty">No dealers match these filters.</td></tr>';
+ $('#rows').innerHTML=L.length?L.map(row).join(''):'<tr><td colspan="14" class="empty">No dealers match these filters.</td></tr>';
  $('#ownlist').innerHTML=owners().map(o=>`<option value="${esc(o)}">`).join('');
  $('#foot').textContent=`Showing ${L.length} of ${S.dealers.length} dealers. Edit the TV, A0 and NL counts straight in the table; the charts update as you type. Click a dealer name for contacts, poster details, billboard details, proofs and the engagement log.${S.updated?' Last saved '+new Date(S.updated).toLocaleString('en-ZA',{dateStyle:'medium',timeStyle:'short'})+(S.updatedBy?' by '+S.updatedBy:'')+'.':''}`;
 }
@@ -442,7 +467,7 @@ function filters(){
  $('#fh').innerHTML=[['','Any dealer status'],['g','All items aligned'],['a','Briefed, some items open'],['r','Outstanding, 14+ days'],['none','Not started']].map(([v,l])=>`<option value="${v}"${v===F.h?' selected':''}>${l}</option>`).join('');
  $('#q').value=F.q;$('#fod').checked=F.od;$('#deadline').value=S.settings.deadline;
 }
-function all(){applyCatalog();applyMode();summary();filters();list();wall();historyRender()}
+function all(){applyCatalog();applyMode();summary();filters();list();wall();historyRender();digPanel()}
 
 /* saving: Supabase holds the data; only the signed-in editor can read the full tracker or write */
 let timer=null,pending=false,dialogOpen=false,base='',EDIT=false,USER=null,KEY=null,ENAME='';
@@ -488,7 +513,7 @@ $('#rows').addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(!f)
  if(String(old??'')!==String(d[f]??''))d.log.unshift({d:today(),t:`${NAMES[f]||f} → ${d[f]===''||d[f]==null?'cleared':d[f]}`});
  tr.outerHTML=row(d);summary();if(f==='owner')filters();touch();
  if(f==='tvSt'&&d.tvSt===LOADED&&!d.proofs.some(p=>p.k==='tv'))toast('Marked as loaded. Add a photo of the screen with Add proof to close it off.')});
-$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('[data-open]'))openD(tr.dataset.id);if(e.target.closest('[data-aud]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#audit');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-pv]'))openV(tr.dataset.id)});
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('[data-open]'))openD(tr.dataset.id);if(e.target.closest('[data-aud]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#audit');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-dig]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#digsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-pv]'))openV(tr.dataset.id)});
 $('#regions').addEventListener('click',e=>{const r=e.target.closest('.reg');if(!r)return;F.r=F.r===r.dataset.r?'':r.dataset.r;saveF();filters();list();$('#tbl').scrollIntoView({behavior:'smooth'})});
 [['#q','q','input'],['#fr','r','change'],['#fs','s','change'],['#fo','o','change'],['#fh','h','change']].forEach(([s,k,ev])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;saveF();list()}));
 $('#fod').addEventListener('change',e=>{F.od=e.target.checked;saveF();list()});
@@ -507,7 +532,7 @@ function openD(id){
   const inp=t==='sel'?`<select name="${k}">${opts(L,v)}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t==='num'?'number':t==='date'?'date':'text'}" ${t==='num'?'min="0"':''} value="${esc(v)}">`;
   return `<label class="${t==='area'?'full':''}">${l}${inp}</label>`}).join('')+
   `<div class="log"><h3 style="margin:10px 0 6px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.1em">Engagement log</h3><div class="logadd"><input id="ln" placeholder="e.g. Called GM, billboard is a 2-sided pylon"><button type="button" id="la">Add</button></div><ul id="ll">${(d.log||[]).map(x=>`<li><b>${esc(fmtD(x.d))}</b>${esc(x.t)}</li>`).join('')||'<li class="empty">No activity yet.</li>'}</ul></div>`;
- $('#fields').insertAdjacentHTML('beforeend',auditHTML(d));if(LIVE)$('#fields').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
+ $('#fields').insertAdjacentHTML('beforeend',auditHTML(d)+digHTML(d));$('#fields')._dig=JSON.parse(JSON.stringify(d.digital||[]));digRender();if(LIVE)$('#fields').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
  $('#fields').insertAdjacentHTML('beforeend',`<div class="log"><h3 style="margin:10px 0 0;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.1em">Proof of execution</h3><div class="ptiles" id="ptiles"></div></div>`);
  $('#fields')._log=[...(d.log||[])];ptiles(cur);
  delArm=false;$('#del').textContent='Delete dealer';$('#del').style.display=cur?'':'none';$('#dpv').style.display=cur?'':'none';
@@ -524,7 +549,7 @@ $('#df').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(
  for(const[k,,t]of FIELDS){if(k==='h')continue;let v=fd.get(k);if(t==='num')v=v===''?(['screens','a0','nline'].includes(k)?0:null):+v;else if(typeof v==='string')v=v.trim();if(k==='owner'&&v!==d.owner)d.ownerSet=true;d[k]=v}
  if(LIVE){closeD();return}
  if(!d.branch.trim()){toast('Give the dealer a name first');return}
- if(cur)readAudit(d);
+ if(cur){readAudit(d);const before=JSON.stringify(d.digital||[]),after=JSON.stringify($('#fields')._dig||[]);if(before!==after){d.digital=$('#fields')._dig;d.log.unshift({d:today(),t:'Digital support updated'})}}
  const pend=$('#ln').value.trim();if(pend)$('#fields')._log.unshift({d:today(),t:pend});
  d.log=$('#fields')._log;if(!cur){S.dealers.push(d)}
  pending=true;closeD();all();toast('Saved '+d.branch)});
@@ -539,7 +564,7 @@ $('#kf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  USER=data.user;if(!(await checkEditor())){await SB.auth.signOut();USER=null;$('#kmsg').textContent='This account is not on the editor list.';return}
  EDIT=true;$('#kd').close();applyRO();await loadFull();st('Logged in · changes save automatically');toast('Logged in. Full detail unlocked.')});
 /* resizable columns: drag the line at a header's right edge, or focus it and use the arrow keys */
-const COLW=[160,110,62,62,62,140,130,140,200,120,160,160,200];
+const COLW=[160,110,62,62,62,140,130,140,200,120,160,160,200,120];
 let CW=null;try{CW=JSON.parse(localStorage.getItem('dbat-cw')||'null')}catch(e){}
 if(!Array.isArray(CW)||CW.length!==COLW.length)CW=[...COLW];
 const saveW=()=>{try{localStorage.setItem('dbat-cw',JSON.stringify(CW))}catch(e){}};
@@ -609,6 +634,56 @@ $('#catc').addEventListener('click',()=>$('#catd').close());
 $('#catf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ls=x=>[...new Set(f.elements[x].value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,30);
  const nc={campaign:f.elements.campaign.value.trim()||CAT_DEFAULT.campaign,tv:ls('tv'),a0:ls('a0'),nl:ls('nl')};for(const k of['tv','a0','nl'])if(!nc[k].length)nc[k]=CAT_DEFAULT[k];
  S.settings.catalog=nc;applyCatalog();$('#catd').close();all();touch();toast('Content list updated for '+mLabel(S.month))});
+
+/* ===== digital support requests per dealer ===== */
+const DCAT=['Website / dealer page','Social media','Digital screen content','Google listing & reviews','Leads & CRM','Online ads','Photo & video content','Email / WhatsApp marketing','Other'];
+const DST=['Pending','Briefed','Solved'];
+const dcls=s=>s==='Solved'?'c-g':s==='Briefed'?'c-a':'c-r';
+const digOpen=d=>(d.digital||[]).filter(r=>r.status!=='Solved').length;
+const fmtDY=s=>s?new Date(s+'T00:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'}):'';
+function digCard(r,i){return `<div class="dcard ${dcls(r.status)}" data-i="${i}">
+ <div class="dtop"><select class="dcat">${opts(['',...DCAT],r.cat)}</select><select class="dst ${dcls(r.status)}">${opts(DST,r.status)}</select><span class="ddates">Raised ${esc(fmtDY(r.date))}${r.briefed?` · Briefed ${esc(fmtDY(r.briefed))}`:''}${r.solved?` · Solved ${esc(fmtDY(r.solved))}`:''}</span></div>
+ <label>Need / challenge<textarea class="dneed" rows="2" placeholder="e.g. Dealer page shows old Creta pricing; no December offers on Facebook">${esc(r.need)}</textarea></label>
+ <label>DP request / wish<textarea class="dwish" rows="2" placeholder="e.g. Wants a December specials video for the showroom screens and socials">${esc(r.wish)}</textarea></label>
+ <label>Resolution / notes<input class="dnote" value="${esc(r.note)}" placeholder="e.g. Digital team updated the page on 4 Dec"></label>
+ <div class="dbtns"><button type="button" class="pf dbrief">Brief Digital team</button><button type="button" class="pf ddel">Remove</button></div></div>`}
+function digHTML(d){if(!d.id)return '';return `<div class="log" id="digsec"><h3 class="ah">Digital support</h3><p class="note" style="margin:2px 0 8px">Capture the DP's digital needs and wishes, brief the Digital team, and keep the record when it's solved.</p><div id="dlist2"></div><button type="button" class="pf" id="dadd">+ Add request</button></div>`}
+function digRender(){const L=$('#fields')._dig||[];const el=$('#dlist2');if(!el)return;el.innerHTML=L.length?L.map(digCard).join(''):'<p class="empty">No digital requests logged for this dealer yet.</p>'}
+function digSet(r,st){r.status=st;if(st==='Briefed'&&!r.briefed)r.briefed=today();if(st==='Solved'&&!r.solved)r.solved=today();if(st==='Pending'){r.briefed='';r.solved=''}if(st==='Briefed')r.solved=''}
+$('#fields').addEventListener('click',e=>{const L=$('#fields')._dig;if(!L)return;
+ if(e.target.id==='dadd'){L.unshift({id:'r'+Date.now().toString(36),date:today(),cat:'',need:'',wish:'',status:'Pending',briefed:'',solved:'',note:''});digRender();const t=$('#dlist2 .dneed');if(t)t.focus();return}
+ const c=e.target.closest('.dcard');if(!c)return;const r=L[+c.dataset.i];
+ if(e.target.classList.contains('ddel')){if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Click again to remove';return}L.splice(+c.dataset.i,1);digRender();return}
+ if(e.target.classList.contains('dbrief')){openBrief([[cur,r]],true)}});
+$('#fields').addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('.dcard');if(!c)return;const r=$('#fields')._dig[+c.dataset.i];
+ if(e.target.classList.contains('dneed'))r.need=e.target.value;if(e.target.classList.contains('dwish'))r.wish=e.target.value;if(e.target.classList.contains('dnote'))r.note=e.target.value});
+$('#fields').addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('.dcard');if(!c)return;const r=$('#fields')._dig[+c.dataset.i];
+ if(e.target.classList.contains('dcat'))r.cat=e.target.value;if(e.target.classList.contains('dst')){digSet(r,e.target.value);digRender()}});
+/* brief for the Digital team */
+let BRIEF=[];
+function briefText(items){const lines=[`Hi Digital team,`,``,`Please assist with the following dealer request${items.length>1?'s':''}:`,``];
+ items.forEach(([d,r],i)=>{lines.push(`${i+1}. ${d.branch} (${d.region})${r.cat?' – '+r.cat:''}`);if(r.need)lines.push(`   Need / challenge: ${r.need}`);if(r.wish)lines.push(`   DP request: ${r.wish}`);lines.push(`   Raised: ${fmtDY(r.date)}`);lines.push('')});
+ lines.push(`Please let me know timing, or if you need anything from the dealer.`,``,`Kind regards,`,(typeof NAME==='function'&&NAME())||'Aubrey');return lines.join('\n')}
+function openBrief(items,single){BRIEF=items;const txt=briefText(items);$('#btxt').value=txt;$('#bcount').textContent=`${items.length} request${items.length>1?'s':''}`;
+ const to=S.settings.digitalEmail||'';$('#bto').value=to;$('#bmail').href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Dealer digital support request'+(items.length>1?'s':'')+' – '+fmtDY(today()))}&body=${encodeURIComponent(txt)}`;
+ $('#bmark').textContent=items.every(([,r])=>r.status!=='Pending')?'Done':'Mark as briefed';$('#bd').showModal()}
+$('#bto').addEventListener('change',e=>{S.settings.digitalEmail=e.target.value.trim();openBrief(BRIEF);touch()});
+$('#bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#btxt').value);toast('Brief copied. Paste it into your email or Teams.')}catch(e){$('#btxt').select();toast('Press Cmd+C to copy the selected brief')}});
+$('#bclose').addEventListener('click',()=>$('#bd').close());
+$('#bmark').addEventListener('click',()=>{BRIEF.forEach(([d,r])=>{if(r.status==='Pending'){digSet(r,'Briefed');if(!($('#dlg').open&&cur===d))d.log.unshift({d:today(),t:`Digital request briefed: ${r.cat||r.need.slice(0,40)}`})}});$('#bd').close();if($('#dlg').open)digRender();else{all();touch()}toast('Marked as briefed')});
+/* page-level panel */
+let DF='open';
+function digPanel(){const el=$('#digrows');if(!el)return;const all_=[];S.dealers.forEach(d=>(d.digital||[]).forEach(r=>all_.push([d,r])));
+ const c={open:all_.filter(x=>x[1].status!=='Solved').length,Pending:all_.filter(x=>x[1].status==='Pending').length,Briefed:all_.filter(x=>x[1].status==='Briefed').length,Solved:all_.filter(x=>x[1].status==='Solved').length,all:all_.length};
+ $('#dchips').innerHTML=[['open','Open'],['Pending','Pending'],['Briefed','Briefed'],['Solved','Solved'],['all','All']].map(([k,l])=>`<button type="button" data-df="${k}" class="${k===DF?'on':''}">${l} (${c[k]})</button>`).join('');
+ const L=all_.filter(([,r])=>DF==='all'||(DF==='open'?r.status!=='Solved':r.status===DF)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
+ $('#dbriefall').textContent=`Brief Digital team on pending (${c.Pending})`;$('#dbriefall').disabled=!c.Pending;
+ el.innerHTML=L.length?L.map(([d,r])=>`<tr data-d="${esc(d.id)}" data-r="${esc(r.id)}"><td><button type="button" class="bn" data-dopen>${esc(d.branch.replace(/^Hyundai /,''))}</button><small class="empty"> ${esc(d.region)}</small></td><td>${esc(fmtDY(r.date))}</td><td>${esc(r.cat||'–')}</td><td class="wrap">${esc(r.need||'–')}</td><td class="wrap">${esc(r.wish||'–')}</td><td><select class="dpst ${dcls(r.status)}">${opts(DST,r.status)}</select></td><td>${esc(r.briefed?fmtDY(r.briefed):'')}${r.solved?`<br><small class="empty">Solved ${esc(fmtDY(r.solved))}</small>`:''}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${all_.length?'Nothing in this view.':'No digital requests yet. Open a dealer and use + Add request under Digital support.'}</td></tr>`}
+$('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-df]');if(b){DF=b.dataset.df;digPanel()}});
+$('#digrows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr&&e.target.closest('[data-dopen]')){openD(tr.dataset.d);setTimeout(()=>{const s=$('#digsec');if(s)s.scrollIntoView({behavior:'smooth'})},80)}});
+$('#digrows').addEventListener('change',e=>{if(!e.target.classList.contains('dpst'))return;const tr=e.target.closest('tr'),d=S.dealers.find(x=>x.id===tr.dataset.d),r=(d.digital||[]).find(x=>x.id===tr.dataset.r);
+ digSet(r,e.target.value);d.log.unshift({d:today(),t:`Digital request → ${r.status}: ${r.cat||r.need.slice(0,40)}`});all();touch()});
+$('#dbriefall').addEventListener('click',()=>{const items=[];S.dealers.forEach(d=>(d.digital||[]).forEach(r=>{if(r.status==='Pending')items.push([d,r])}));if(items.length)openBrief(items)});
 
 /* proofs */
 const KN=Object.fromEntries(KINDS);
@@ -703,6 +778,9 @@ $('#xl').addEventListener('click',async()=>{
  sm.getRow(tr).font={bold:true};
  sm.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1B1F25'}}});
  sm.addRow([]);sm.addRow(['Deadline',dt(S.settings.deadline)]).getCell(2).numFmt='dd mmm yyyy';sm.addRow(['Exported',new Date().toLocaleString('en-ZA')]);
+ const dg=wb.addWorksheet('Digital support');dg.columns=[['Region',16],['Dealer',26],['Raised',13],['Category',24],['Need / challenge',50],['DP request / wish',50],['Status',11],['Briefed',13],['Solved',13],['Resolution / notes',40]].map(([h,w])=>({header:h,width:w}));
+ S.dealers.forEach(d=>(d.digital||[]).forEach(r=>dg.addRow([d.region,d.branch,r.date?new Date(r.date+'T00:00:00Z'):null,r.cat,r.need,r.wish,r.status,r.briefed?new Date(r.briefed+'T00:00:00Z'):null,r.solved?new Date(r.solved+'T00:00:00Z'):null,r.note])));
+ dg.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1B1F25'}}});['C','H','I'].forEach(c=>dg.getColumn(c).numFmt='dd mmm yyyy');['E','F','J'].forEach(c=>dg.getColumn(c).alignment={wrapText:true,vertical:'top'});
  const buf=await wb.xlsx.writeBuffer();
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=`Hyundai_Dealer_Brand_Assets_${today()}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Excel downloaded');
  }catch(e){toast(e&&e.code==='declined'?'Download cancelled':'Could not build the Excel file'+(e&&e.message?': '+e.message:''))}
