@@ -299,10 +299,10 @@ select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!importa
  <div class="df"><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="bcopy">Copy brief</button><a class="btn" id="bmail" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open as email</a></span><span style="display:flex;gap:10px"><button type="button" id="bclose">Close</button><button type="button" class="pri" id="bmark">Mark as briefed</button></span></div>
 </dialog>
 <dialog id="kd"><form id="kf">
- <div class="dh"><h2>Editor login</h2><p>Anyone with the link sees the summary. Log in to see the full dealer detail, audits and photos, and to make changes.</p></div>
+ <div class="dh"><h2>Editor login</h2><p>Enter your password to see the full dealer detail, audits and photos, and to make changes.</p></div>
  <div class="form">
-  <label class="full">Email<input name="email" type="email" autocomplete="username" required></label>
-  <label class="full">Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <input name="email" type="email" autocomplete="username" value="aubreyr@hyundai.co.za" hidden>
+  <label class="full">Password<input name="password" type="password" autocomplete="current-password" required autofocus></label>
   <p class="note full" id="kmsg" style="margin:0"></p>
  </div>
  <div class="df"><span></span><span style="display:flex;gap:10px"><button type="button" id="kc">Cancel</button><button class="pri" type="submit">Log in</button></span></div>
@@ -556,11 +556,11 @@ $('#df').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(
 $('#del').addEventListener('click',()=>{if(!delArm){delArm=true;$('#del').textContent='Click again to delete';return}
  S.dealers=S.dealers.filter(d=>d!==cur);pending=true;closeD();all();toast('Dealer removed')});
 $('#add').addEventListener('click',()=>openD(null));
-$('#key').addEventListener('click',async()=>{if(canEdit()){await SB.auth.signOut();USER=null;EDIT=false;applyRO();await loadPublic();st('Logged out · summary view');return}$('#kmsg').textContent='';$('#kf').reset();$('#kd').showModal()});
+$('#key').addEventListener('click',async()=>{if(canEdit()){await SB.auth.signOut();USER=null;EDIT=false;applyRO();await loadPublic();st('Logged out · summary view');return}$('#kmsg').textContent='';$('#kf').elements.password.value='';$('#kd').showModal();setTimeout(()=>$('#kf').elements.password.focus(),50)});
 $('#kc').addEventListener('click',()=>$('#kd').close());
 $('#kf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;$('#kmsg').textContent='Logging in…';
  const {data,error}=await SB.auth.signInWithPassword({email:f.elements.email.value.trim(),password:f.elements.password.value});
- if(error){$('#kmsg').textContent='Email or password not recognised.';return}
+ if(error){$('#kmsg').textContent='Password not recognised.';return}
  USER=data.user;if(!(await checkEditor())){await SB.auth.signOut();USER=null;$('#kmsg').textContent='This account is not on the editor list.';return}
  EDIT=true;$('#kd').close();applyRO();await loadFull();st('Logged in · changes save automatically');toast('Logged in. Full detail unlocked.')});
 /* resizable columns: drag the line at a header's right edge, or focus it and use the arrow keys */
