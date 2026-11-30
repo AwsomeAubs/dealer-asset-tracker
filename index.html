@@ -191,6 +191,9 @@ select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!importa
 .dreg{background:#ffffff06;border:1px solid #34507a;border-radius:18px;padding:14px 16px}.dreg h3{margin:0 0 6px;font-size:11px;font-weight:600;color:#a9bdd8;text-transform:uppercase;letter-spacing:.1em}
 .dreg .mini{grid-template-columns:120px minmax(0,1fr) 92px}
 @media(max-width:700px){.dsum{grid-template-columns:minmax(0,1fr)}}
+.rgclick{cursor:pointer;border-radius:10px;padding-inline:6px}.rgclick:hover{background:#ffffff0a}.rgclick.on{background:#1a8cff1a}.rgclick[aria-disabled]{cursor:default}.rgclick[aria-disabled]:hover{background:none}
+.dlist3{display:flex;flex-wrap:wrap;gap:6px;padding:6px 6px 10px 22px}.ddeal{display:inline-flex;gap:10px;align-items:center;min-height:34px;font-size:13px}.ddeal small{font-variant-numeric:tabular-nums}.ddeal.on{border-color:var(--acc)!important;color:#fff}
+.dreg .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}#dtablewrap[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -245,7 +248,8 @@ select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!importa
   <h2><span data-lab="h-dig">Digital support requests</span></h2>
   <div class="dsum" id="dsum"></div>
   <div class="actions" style="margin:0 0 12px;justify-content:space-between"><div class="chips" id="dchips"></div><button type="button" class="pri" id="dbriefall">Brief Digital team on pending</button></div>
-  <div class="scroll" style="max-height:60vh"><table class="ht dtab"><thead><tr><th>Dealer</th><th>Raised</th><th>Category</th><th>Need / challenge</th><th>DP request / wish</th><th>Status</th><th>Briefed</th></tr></thead><tbody id="digrows"></tbody></table></div>
+  <p class="note" id="dscope" style="margin:0 0 10px"></p>
+  <div id="dtablewrap"><div class="scroll" style="max-height:60vh"><table class="ht dtab"><thead><tr><th>Dealer</th><th>Raised</th><th>Category</th><th>Need / challenge</th><th>DP request / wish</th><th>Status</th><th>Briefed</th></tr></thead><tbody id="digrows"></tbody></table></div></div>
  </section>
  <section class="panel" style="margin-top:16px" id="proofwall">
   <h2><span data-lab="h-proof">Proof of execution</span> <span id="pcount"></span></h2>
@@ -677,17 +681,23 @@ $('#bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.wri
 $('#bclose').addEventListener('click',()=>$('#bd').close());
 $('#bmark').addEventListener('click',()=>{BRIEF.forEach(([d,r])=>{if(r.status==='Pending'){digSet(r,'Briefed');if(!($('#dlg').open&&cur===d))d.log.unshift({d:today(),t:`Digital request briefed: ${r.cat||r.need.slice(0,40)}`})}});$('#bd').close();if($('#dlg').open)digRender();else{all();touch()}toast('Marked as briefed')});
 /* page-level panel */
-let DF='open';
+let DF='open',DREG='',DDEAL='',DALL=false;
 function digPanel(){const el=$('#digrows');if(!el)return;const all_=[];S.dealers.forEach(d=>(d.digital||[]).forEach(r=>all_.push([d,r])));
  const c={open:all_.filter(x=>x[1].status!=='Solved').length,Pending:all_.filter(x=>x[1].status==='Pending').length,Briefed:all_.filter(x=>x[1].status==='Briefed').length,Solved:all_.filter(x=>x[1].status==='Solved').length,all:all_.length};
  $('#dchips').innerHTML=[['open','Open'],['Pending','Pending'],['Briefed','Briefed'],['Solved','Solved'],['all','All']].map(([k,l])=>`<button type="button" data-df="${k}" class="${k===DF?'on':''}">${l} (${c[k]})</button>`).join('');
- const L=all_.filter(([,r])=>DF==='all'||(DF==='open'?r.status!=='Solved':r.status===DF)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
+ const L=all_.filter(([d,r])=>(DF==='all'||(DF==='open'?r.status!=='Solved':r.status===DF))&&(!DREG||d.region===DREG)&&(!DDEAL||d.id===DDEAL)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
+ const show=DALL||DREG||DDEAL;$('#dtablewrap').hidden=!show;
+ const dn=DDEAL&&S.dealers.find(x=>x.id===DDEAL);$('#dscope').innerHTML=show?`Showing <b>${esc(dn?dn.branch.replace(/^Hyundai /,''):DREG||'all regions')}</b> <button type="button" class="pf" id="dclear">Clear</button>`:`<button type="button" class="pf" id="dshowall">Show all requests (${c.all})</button>`;
  {const regs=[...new Set(S.dealers.map(d=>d.region))];const by=(rg,st)=>all_.filter(([d,r])=>d.region===rg&&r.status===st).length;
   $('#dsum').innerHTML=ring('Digital requests','dig',[['Solved',c.Solved,G,1],['Briefed',c.Briefed,A,.5],['Pending',c.Pending,RD,0]],c.all,c.Solved,c.all?`${c.all} request${c.all>1?'s':''} logged · ${c.open} open`:'No requests logged yet')+
-  `<div class="dreg"><h3>Requests by region</h3>${regs.map(rg=>{const s=by(rg,'Solved'),b=by(rg,'Briefed'),pd=by(rg,'Pending'),n=s+b+pd;return `<div class="mini"><span>${esc(rg)}</span><div class="bar">${n?[[s,G,'Solved'],[b,A,'Briefed'],[pd,RD,'Pending']].filter(x=>x[0]).map(([v,col,l])=>`<i style="width:${v/n*100}%;background:${col}" title="${l}: ${v}"></i>`).join(''):''}</div><small class="n">${n?`<b style="color:#8fe0b4">${s}</b> · <b style="color:#f0cc85">${b}</b> · <b style="color:#f6b5ab">${pd}</b>`:'–'}</small></div>`}).join('')}<div class="legend"><span><i style="background:${G}"></i>Solved</span><span><i style="background:${A}"></i>Briefed</span><span><i style="background:${RD}"></i>Pending</span></div></div>`}
+  `<div class="dreg"><h3>Requests by region <span class="hint">· click a region to see its dealers</span></h3>${regs.map(rg=>{const s=by(rg,'Solved'),b=by(rg,'Briefed'),pd=by(rg,'Pending'),n=s+b+pd;
+   const open=DREG===rg,dl=open?[...new Set(all_.filter(([d])=>d.region===rg).map(([d])=>d))].map(d=>{const R=d.digital||[],cs=R.filter(r=>r.status==='Solved').length,cb=R.filter(r=>r.status==='Briefed').length,cp=R.filter(r=>r.status==='Pending').length;return `<button type="button" class="ddeal ${DDEAL===d.id?'on':''}" data-dd="${esc(d.id)}"><span>${esc(d.branch.replace(/^Hyundai /,''))}</span><small><b style="color:#8fe0b4">${cs}</b> · <b style="color:#f0cc85">${cb}</b> · <b style="color:#f6b5ab">${cp}</b></small></button>`}).join(''):'';
+   return `<div class="mini rgclick ${open?'on':''}" data-dr="${esc(rg)}" ${n?'':'aria-disabled="true"'}><span>${n?(open?'▾ ':'▸ '):''}${esc(rg)}</span><div class="bar">${n?[[s,G,'Solved'],[b,A,'Briefed'],[pd,RD,'Pending']].filter(x=>x[0]).map(([v,col,l])=>`<i style="width:${v/n*100}%;background:${col}" title="${l}: ${v}"></i>`).join(''):''}</div><small class="n">${n?`<b style="color:#8fe0b4">${s}</b> · <b style="color:#f0cc85">${b}</b> · <b style="color:#f6b5ab">${pd}</b>`:'–'}</small></div>${open?`<div class="dlist3">${dl||'<span class="empty">No requests in this region.</span>'}</div>`:''}`}).join('')}<div class="legend"><span><i style="background:${G}"></i>Solved</span><span><i style="background:${A}"></i>Briefed</span><span><i style="background:${RD}"></i>Pending</span></div></div>`}
  $('#dbriefall').textContent=`Brief Digital team on pending (${c.Pending})`;$('#dbriefall').disabled=!c.Pending;
  el.innerHTML=L.length?L.map(([d,r])=>`<tr data-d="${esc(d.id)}" data-r="${esc(r.id)}"><td><button type="button" class="bn" data-dopen>${esc(d.branch.replace(/^Hyundai /,''))}</button><small class="empty"> ${esc(d.region)}</small></td><td>${esc(fmtDY(r.date))}</td><td>${esc(r.cat||'–')}</td><td class="wrap">${esc(r.need||'–')}</td><td class="wrap">${esc(r.wish||'–')}</td><td><select class="dpst ${dcls(r.status)}">${opts(DST,r.status)}</select></td><td>${esc(r.briefed?fmtDY(r.briefed):'')}${r.solved?`<br><small class="empty">Solved ${esc(fmtDY(r.solved))}</small>`:''}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${all_.length?'Nothing in this view.':'No digital requests yet. Open a dealer and use + Add request under Digital support.'}</td></tr>`}
 $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-df]');if(b){DF=b.dataset.df;digPanel()}});
+$('#dsum').addEventListener('click',e=>{const dd=e.target.closest('[data-dd]');if(dd){DDEAL=DDEAL===dd.dataset.dd?'':dd.dataset.dd;digPanel();return}const r=e.target.closest('[data-dr]');if(r&&!r.hasAttribute('aria-disabled')){DREG=DREG===r.dataset.dr?'':r.dataset.dr;DDEAL='';digPanel()}});
+$('#dscope').addEventListener('click',e=>{if(e.target.id==='dclear'){DREG='';DDEAL='';DALL=false;digPanel()}if(e.target.id==='dshowall'){DALL=true;digPanel()}});
 $('#digrows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr&&e.target.closest('[data-dopen]')){openD(tr.dataset.d);setTimeout(()=>{const s=$('#digsec');if(s)s.scrollIntoView({behavior:'smooth'})},80)}});
 $('#digrows').addEventListener('change',e=>{if(!e.target.classList.contains('dpst'))return;const tr=e.target.closest('tr'),d=S.dealers.find(x=>x.id===tr.dataset.d),r=(d.digital||[]).find(x=>x.id===tr.dataset.r);
  digSet(r,e.target.value);d.log.unshift({d:today(),t:`Digital request → ${r.status}: ${r.cat||r.need.slice(0,40)}`});all();touch()});
