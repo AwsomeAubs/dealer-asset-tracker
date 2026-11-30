@@ -187,6 +187,10 @@ body.public #digital{display:none!important}
 select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!important;color:#f6b5ab!important}.pf.aud.c-r{border-color:#a3473b;color:#f6b5ab;background:#df61501f}
 .dtab td.wrap{white-space:normal;min-width:200px;max-width:340px}.dtab td,.dtab th{vertical-align:top}.dtab select{min-height:34px;font-size:13px}
 #btxt{font:13.5px/1.5 ui-monospace,Menlo,monospace;min-height:240px}
+.dsum{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;margin:0 0 16px;align-items:stretch}
+.dreg{background:#ffffff06;border:1px solid #34507a;border-radius:18px;padding:14px 16px}.dreg h3{margin:0 0 6px;font-size:11px;font-weight:600;color:#a9bdd8;text-transform:uppercase;letter-spacing:.1em}
+.dreg .mini{grid-template-columns:120px minmax(0,1fr) 92px}
+@media(max-width:700px){.dsum{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -239,6 +243,7 @@ select.c-r,.dpst.c-r{background:#df615028!important;border-color:#a3473b!importa
 
  <section class="panel" style="margin-top:16px" id="digital">
   <h2><span data-lab="h-dig">Digital support requests</span></h2>
+  <div class="dsum" id="dsum"></div>
   <div class="actions" style="margin:0 0 12px;justify-content:space-between"><div class="chips" id="dchips"></div><button type="button" class="pri" id="dbriefall">Brief Digital team on pending</button></div>
   <div class="scroll" style="max-height:60vh"><table class="ht dtab"><thead><tr><th>Dealer</th><th>Raised</th><th>Category</th><th>Need / challenge</th><th>DP request / wish</th><th>Status</th><th>Briefed</th></tr></thead><tbody id="digrows"></tbody></table></div>
  </section>
@@ -677,6 +682,9 @@ function digPanel(){const el=$('#digrows');if(!el)return;const all_=[];S.dealers
  const c={open:all_.filter(x=>x[1].status!=='Solved').length,Pending:all_.filter(x=>x[1].status==='Pending').length,Briefed:all_.filter(x=>x[1].status==='Briefed').length,Solved:all_.filter(x=>x[1].status==='Solved').length,all:all_.length};
  $('#dchips').innerHTML=[['open','Open'],['Pending','Pending'],['Briefed','Briefed'],['Solved','Solved'],['all','All']].map(([k,l])=>`<button type="button" data-df="${k}" class="${k===DF?'on':''}">${l} (${c[k]})</button>`).join('');
  const L=all_.filter(([,r])=>DF==='all'||(DF==='open'?r.status!=='Solved':r.status===DF)).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
+ {const regs=[...new Set(S.dealers.map(d=>d.region))];const by=(rg,st)=>all_.filter(([d,r])=>d.region===rg&&r.status===st).length;
+  $('#dsum').innerHTML=ring('Digital requests','dig',[['Solved',c.Solved,G,1],['Briefed',c.Briefed,A,.5],['Pending',c.Pending,RD,0]],c.all,c.Solved,c.all?`${c.all} request${c.all>1?'s':''} logged · ${c.open} open`:'No requests logged yet')+
+  `<div class="dreg"><h3>Requests by region</h3>${regs.map(rg=>{const s=by(rg,'Solved'),b=by(rg,'Briefed'),pd=by(rg,'Pending'),n=s+b+pd;return `<div class="mini"><span>${esc(rg)}</span><div class="bar">${n?[[s,G,'Solved'],[b,A,'Briefed'],[pd,RD,'Pending']].filter(x=>x[0]).map(([v,col,l])=>`<i style="width:${v/n*100}%;background:${col}" title="${l}: ${v}"></i>`).join(''):''}</div><small class="n">${n?`<b style="color:#8fe0b4">${s}</b> · <b style="color:#f0cc85">${b}</b> · <b style="color:#f6b5ab">${pd}</b>`:'–'}</small></div>`}).join('')}<div class="legend"><span><i style="background:${G}"></i>Solved</span><span><i style="background:${A}"></i>Briefed</span><span><i style="background:${RD}"></i>Pending</span></div></div>`}
  $('#dbriefall').textContent=`Brief Digital team on pending (${c.Pending})`;$('#dbriefall').disabled=!c.Pending;
  el.innerHTML=L.length?L.map(([d,r])=>`<tr data-d="${esc(d.id)}" data-r="${esc(r.id)}"><td><button type="button" class="bn" data-dopen>${esc(d.branch.replace(/^Hyundai /,''))}</button><small class="empty"> ${esc(d.region)}</small></td><td>${esc(fmtDY(r.date))}</td><td>${esc(r.cat||'–')}</td><td class="wrap">${esc(r.need||'–')}</td><td class="wrap">${esc(r.wish||'–')}</td><td><select class="dpst ${dcls(r.status)}">${opts(DST,r.status)}</select></td><td>${esc(r.briefed?fmtDY(r.briefed):'')}${r.solved?`<br><small class="empty">Solved ${esc(fmtDY(r.solved))}</small>`:''}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${all_.length?'Nothing in this view.':'No digital requests yet. Open a dealer and use + Add request under Digital support.'}</td></tr>`}
 $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-df]');if(b){DF=b.dataset.df;digPanel()}});
