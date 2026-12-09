@@ -171,7 +171,7 @@ body.viewing #rows input,body.viewing #rows select{pointer-events:none;opacity:.
 @media(max-width:700px){.arow{grid-template-columns:80px minmax(0,1fr) 56px 50px}.arow .aloc,.arow .adet{grid-column:1/-1}}
 
 body.public #xl,body.public #add,body.public #pw,body.public .dlset,body.public .filters,body.public .hleg:not(#dleg),body.public .rohint,body.public #tblwrap,body.public #foot,body.public #proofwall,body.public #catb,body.public #closem,body.public #eh,body.public #rcw{display:none!important}
-body:not(.public) #dlist{display:none}
+
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .dch{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#ffffff08;border:1px solid #34507a}
 .dch i{flex:none;width:10px;height:10px;border-radius:99px}.dch span{flex:1;display:grid;line-height:1.25}.dch b{font-weight:500;font-size:14px}.dch small{font-size:12px;color:var(--mut)}.dch em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
@@ -252,56 +252,119 @@ body.public .libbar{display:none!important}
 .seg{display:inline-flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--edge,#34507a);gap:2px}.seg button{border:0!important;background:transparent;min-height:30px;font-size:12.5px;padding:0 12px;color:var(--mut)}
 .seg button.on.p{background:rgba(255,255,255,.14);color:#fff}.seg button.on.a{background:rgba(217,164,65,.3);color:#ffe2a6}.seg button.on.g{background:rgba(52,194,122,.3);color:#c9f5dc}
 @media(max-width:900px){.ladd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lrow{grid-template-columns:44px minmax(0,1fr) auto}.lprog,.lrow .lwho,.lrow .ldel{grid-column:2/-1}}
+
+/* ===== Clean app layout: slim header, tabs, compact cards ===== */
+header.top{padding-bottom:10px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.tbar h1{font-size:clamp(20px,2vw,26px);margin:2px 0 0}
+.tbar .brand{margin:0}
+.count{display:flex!important;align-items:baseline;gap:10px;padding:10px 18px!important;border-radius:99px!important;white-space:nowrap}
+.count b{font-size:30px!important;line-height:1!important}.count span{font-size:12.5px}
+.count .banner,.count .cbody{display:contents}
+.tabbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;position:sticky;top:0;z-index:15}
+.seg2{display:inline-flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--edge,#34507a);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.seg2 button{border:0!important;background:transparent;min-height:36px;padding:0 18px;font-size:14px;color:var(--mut);font-weight:500}
+.seg2 button.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.tact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tact .save{margin:0 6px 0 0;font-size:12.5px}
+#pw{display:none!important}
+.menu{position:relative}.menu>summary{list-style:none;cursor:pointer;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(160,195,255,.22);background:rgba(255,255,255,.06);display:inline-flex;align-items:center;font-size:14px;user-select:none}
+.menu>summary::-webkit-details-marker{display:none}#menu>summary{font-size:20px;padding:0 14px;letter-spacing:1px}
+.mpop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:240px;display:grid;gap:6px;padding:10px;border-radius:16px;background:linear-gradient(160deg,rgba(32,54,92,.92),rgba(22,38,68,.94));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--edge,#34507a);box-shadow:0 24px 50px -20px rgba(0,6,20,.9)}
+.mpop button{justify-content:flex-start;text-align:left;border-radius:10px!important;width:100%}.mpop .dlset{justify-content:space-between;padding:4px 6px}.mpop select{width:100%}
+.more .mpop{left:0;right:auto;min-width:260px}.chk{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 6px}.chk input{min-height:18px;width:18px}
+.tabp{margin-top:6px}.tabp[hidden]{display:none!important}
+.tabp>.panel+.panel,.tabp>section+section{margin-top:16px}
+.donuts{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important;margin:0 0 16px!important}
+.dn{grid-template-columns:72px minmax(0,1fr)!important;gap:12px!important;padding:14px!important}
+.ring{width:72px!important;height:72px!important}.ring b{font-size:17px!important}.ring small{font-size:10px!important}
+.dl{font-size:12px!important}.dl li{padding:1px 0}.dnote{font-size:11.5px}
+.two.ov{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
+#dlist .dgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:430px;overflow:auto;padding-right:4px}
+#dlist .dch{padding:7px 10px}#dlist .dch b{font-size:13px}
+.reg small{font-size:12px}
+.filters{margin:4px 0 10px!important}.filters #q{flex:1 1 260px}
+#history .actions,#digital .actions{margin-top:0}
+.panel{padding:16px 18px!important}
+@media(max-width:1100px){.donuts{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){.donuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.two.ov{grid-template-columns:minmax(0,1fr)!important}.tbar{flex-wrap:wrap}}
+body.public .seg2 [data-tab=dealers],body.public .seg2 [data-tab=assets],body.public .seg2 [data-tab=digital]{display:none}
+body.public #menu{display:none}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
- <div class="hgrid">
-  <div>
-   <p class="brand">Hyundai Dealer Assets<span>ROLLOUT 2026–27 · “PROGRESS. DRIVEN BY HYUNDAI” KV</span></p>
-   <h1 id="headline">Dealer brand assets</h1>
-  </div>
-  <div class="count"><div class="banner">Go-live: new KV in every dealership</div><div class="cbody"><b id="days">–</b><span id="dlabel">days to rollout deadline</span></div></div>
+<header class="band top"><div class="wrap">
+ <div class="tbar">
+  <div><p class="brand">Hyundai Dealer Assets<span>ROLLOUT 2026–27 · “PROGRESS. DRIVEN BY HYUNDAI” KV</span></p>
+   <h1 id="headline">Dealer brand assets</h1></div>
+  <div class="count"><b id="days">–</b><span id="dlabel">days to rollout deadline</span></div>
  </div>
- <div class="donuts" id="donuts"></div>
- <div class="actions">
-  <button class="pri" id="xl" type="button">Download Excel</button>
-  <button id="add" type="button">Add dealer</button>
-  <button id="pw" type="button">Proof preview</button>
+ <nav class="tabbar">
+  <div class="seg2" id="tabs" role="tablist"><button type="button" role="tab" data-tab="overview">Overview</button><button type="button" role="tab" data-tab="dealers">Dealers</button><button type="button" role="tab" data-tab="assets">Assets</button><button type="button" role="tab" data-tab="digital">Digital</button><button type="button" role="tab" data-tab="history">History</button></div>
+  <div class="tact">
+   <span class="save" id="save">Loading…</span>
+   <button id="mon" type="button">📅 Month</button>
+   <button id="pw" type="button">Proof preview</button>
   <button id="key" type="button" class="pri">🔒 Login</button>
-  <button id="mon" type="button">📅 Month</button>
-  <label class="dlset">Deadline <input type="date" id="deadline"></label>
-  <span class="save" id="save">Loading…</span>
- </div>
+   <details class="menu" id="menu"><summary aria-label="More actions" title="More">⋯</summary><div class="mpop">
+    <button id="xl" type="button">Download Excel</button>
+    <button id="add" type="button">Add dealer</button>
+    <label class="dlset">Deadline <input type="date" id="deadline"></label>
+    <button type="button" id="eh" title="Rename column and section headings">Edit headings</button>
+    <button type="button" id="rcw" title="Put every column back to its default width">Reset columns</button>
+   </div></details>
+  </div>
+ </nav>
 </div></header>
 
 <div id="vbar" class="vbar" hidden><span id="vbarT"></span><button type="button" class="pri" id="vback">Back to live month</button></div>
 <main class="band"><div class="wrap">
- <div class="two">
-  <section class="panel">
-   <h2><span data-lab="h-region">Dealer progress by region</span></h2>
-   <div id="regions"></div>
-   <div class="legend" id="legend"></div>
-  </section>
-  <section class="panel">
-   <h2><span data-lab="h-roll">Rollout progress</span></h2>
-   <div id="roll"></div>
-  </section>
- </div>
-
-
- <section class="panel" style="margin-top:16px" id="dlist">
-  <h2><span data-lab="h-dlist">Dealer status</span> · <span id="dlsum"></span></h2>
-  <div class="hleg" id="dleg"></div>
-  <div class="dgrid" id="dgrid"></div>
- </section>
- <section class="panel" style="margin-top:16px" id="history">
-  <h2><span data-lab="h-hist">Monthly history</span> · <span id="mlab"></span></h2>
-  <div class="actions" style="margin:0 0 14px"><button type="button" id="catb">Asset library</button><button type="button" class="pri" id="closem">Close month</button></div>
-  <div id="hist"></div>
-  <p class="note">Closing a month saves a frozen copy of every dealer, asset, status and proof list, then starts the next month with everything carried over, so you only update what changed. Archived months open read-only.</p>
+ <section class="tabp" data-tab="overview">
+  <div class="donuts" id="donuts"></div>
+  <div class="two ov">
+   <section class="panel">
+    <h2><span data-lab="h-region">Progress by region</span></h2>
+    <div id="regions"></div>
+    <div class="legend" id="legend"></div>
+   </section>
+   <section class="panel" id="dlist">
+    <h2><span data-lab="h-dlist">Dealer status</span> · <span id="dlsum"></span></h2>
+    <div class="hleg" id="dleg" hidden></div>
+    <div class="dgrid" id="dgrid"></div>
+   </section>
+  </div>
+  <div hidden><div id="roll"></div></div>
  </section>
 
+ <section class="tabp" data-tab="dealers">
+  <div class="filters">
+   <input id="q" type="search" placeholder="Search dealer, contact or note" aria-label="Search">
+   <select id="fr" aria-label="Region"></select>
+   <select id="fh" aria-label="Dealer status"></select>
+   <details class="menu more"><summary>More filters</summary><div class="mpop">
+    <select id="fs" aria-label="Register status"></select>
+    <select id="fo" aria-label="HQ owner"></select>
+    <label class="chk"><input type="checkbox" id="fod"> No follow-up in 14+ days</label>
+   </div></details>
+  </div>
+  <datalist id="ownlist"></datalist>
+  <div id="fchip"></div>
+ <div class="hleg"><span><i style="background:#34c27a"></i>All items aligned</span><span><i style="background:#d9a441"></i>Briefed, some items open</span><span><i style="background:#df6150"></i>Outstanding, no follow-up in 14+ days</span><span><i style="background:#3a3f47"></i>Not started</span></div>
+ <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr>
+  <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th><th>Campaign assets</th><th>Digital</th>
+ </tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note" id="foot"></p>
+ </section>
+
+ <section class="tabp" data-tab="assets">
+  <section class="panel"><h2>Asset library</h2><div class="libbar" id="libbar"></div></section>
+ <section class="panel" style="margin-top:16px" id="proofwall">
+  <h2><span data-lab="h-proof">Proof of execution</span> <span id="pcount"></span></h2>
+  <div class="chips" id="chips"></div>
+  <div class="wall" id="wall"></div>
+ </section>
+ </section>
+
+ <section class="tabp" data-tab="digital">
  <section class="panel" style="margin-top:16px" id="digital">
   <h2><span data-lab="h-dig">Digital support requests</span></h2>
   <div class="dsum" id="dsum"></div>
@@ -309,30 +372,16 @@ body.public .libbar{display:none!important}
   <p class="note" id="dscope" style="margin:0 0 10px"></p>
   <div id="dtablewrap"><div class="scroll" style="max-height:60vh"><table class="ht dtab"><thead><tr><th>Dealer</th><th>Raised</th><th>Category</th><th>Need / challenge</th><th>DP request / wish</th><th>Status</th><th>Briefed</th></tr></thead><tbody id="digrows"></tbody></table></div></div>
  </section>
- <section class="panel" style="margin-top:16px" id="proofwall">
-  <h2><span data-lab="h-proof">Proof of execution</span> <span id="pcount"></span></h2>
-  <div class="chips" id="chips"></div>
-  <div class="wall" id="wall"></div>
  </section>
 
- <div class="filters">
-  <input id="q" type="search" placeholder="Search dealer, contact or note" aria-label="Search">
-  <select id="fr" aria-label="Region"></select>
-  <select id="fs" aria-label="Register status"></select>
-  <select id="fo" aria-label="HQ owner"></select>
-  <select id="fh" aria-label="Dealer status"></select>
-  <button type="button" id="rcw" title="Put every column back to its default width">Reset columns</button>
-  <button type="button" id="eh" title="Rename column and section headings">Edit headings</button>
-  <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="fod" style="min-height:20px;width:20px"> No follow-up in 14+ days</label>
- </div>
- <div class="libbar" id="libbar"></div>
- <datalist id="ownlist"></datalist>
- <div id="fchip"></div>
- <div class="hleg"><span><i style="background:#34c27a"></i>All items aligned</span><span><i style="background:#d9a441"></i>Briefed, some items open</span><span><i style="background:#df6150"></i>Outstanding, no follow-up in 14+ days</span><span><i style="background:#3a3f47"></i>Not started</span></div>
- <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr>
-  <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th><th>Campaign assets</th><th>Digital</th>
- </tr></thead><tbody id="rows"></tbody></table></div>
- <p class="note" id="foot"></p>
+ <section class="tabp" data-tab="history">
+ <section class="panel" style="margin-top:16px" id="history">
+  <h2><span data-lab="h-hist">Monthly history</span> · <span id="mlab"></span></h2>
+  <div class="actions" style="margin:0 0 14px"><button type="button" id="catb">Asset library</button><button type="button" class="pri" id="closem">Close month</button></div>
+  <div id="hist"></div>
+  <p class="note">Closing a month saves a frozen copy of every dealer, asset, status and proof list, then starts the next month with everything carried over, so you only update what changed. Archived months open read-only.</p>
+ </section>
+ </section>
 </div></main>
 
 <dialog id="dlg"><form method="dialog" id="df">
@@ -413,7 +462,7 @@ const BBT=['','Pylon / totem','Wall-mounted static','Rooftop static','Freestandi
 let S=JSON.parse($('#state').textContent);
 let editMode=false;
 function isEditor(){return canEdit()}
-function applyMode(){document.body.classList.toggle('public',!isEditor())}
+function applyMode(){document.body.classList.toggle('public',!isEditor());if(typeof setTab==='function'&&document.querySelector('.tabp'))setTab((location.hash||'#overview').slice(1),false)}
 const lab=(k,def)=>((S.settings&&S.settings.labels)||{})[k]||def;
 function migrate(s){
  const RM={'Not contacted':'Pending','Needs correction':'Awaiting reply'};
@@ -528,7 +577,7 @@ function summary(){
   ring('N-Line stands','nl',[...nlTop.slice(0,3).map(([v,c],i)=>[v,c,[G,'#2a9d64','#22804f'][i],1]),...(nlTop.length>3?[['Other vehicles',nlTop.slice(3).reduce((a,x)=>a+x[1],0),'#1d6b43',1]]:[]),['No vehicle set',nl-nlSet,GR,0]],nl,nlSet,'Champion vehicle on display this month')
  ].join('');
  const regs=[...new Set(D.map(d=>d.region))];
- $('#regions').innerHTML=`<div class="regtop"><button type="button" class="pf ${F.r?'':'on'}" data-r="">All regions</button>${F.r?`<span class="note">Showing <b>${esc(F.r)}</b> in the table below</span>`:'<span class="note">Click a region to filter the dealer table</span>'}</div>`+regs.map(r=>{const g=D.filter(d=>d.region===r),c=g.filter(d=>d.reg==='Confirmed').length;
+ $('#regions').innerHTML=`<div class="regtop"><button type="button" class="pf ${F.r?'':'on'}" data-r="">All regions</button>${F.r?`<span class="note">Dealers tab filtered to <b>${esc(F.r)}</b></span>`:'<span class="note">Click a region to open its dealers</span>'}</div>`+regs.map(r=>{const g=D.filter(d=>d.region===r),c=g.filter(d=>d.reg==='Confirmed').length;
   return `<div class="reg ${F.r===r?'on':''}" data-r="${esc(r)}" title="${F.r===r?'Click to show all regions':'Filter to '+esc(r)}"><b>${esc(r)}</b><div class="bar">${[['g',G,'All items aligned'],['a',A,'Briefed, some items open'],['r',RD,'Outstanding'],['none',GR,'Not started']].map(([k,c,l])=>{const x=g.filter(d=>health(d)[0]===k).length;return x?`<i style="width:${x/g.length*100}%;background:${c}" title="${l}: ${x}"></i>`:''}).join('')}</div><small><b style="color:var(--ink);font-weight:600">${Math.round(g.reduce((a,d)=>a+progress(d),0)/g.length*100)}%</b> progress · ${c}/${g.length} confirmed · ${g.reduce((a,d)=>a+(+d.screens||0),0)} TV · ${g.reduce((a,d)=>a+(+d.a0||0),0)} A0 · ${g.reduce((a,d)=>a+(+d.nline||0),0)} NL</small></div>`}).join('');
  $('#legend').innerHTML=[[G,'All items aligned'],[A,'Briefed, some items open'],[RD,'Outstanding, 14+ days'],[GR,'Not started']].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
  if($('#dgrid')){const HC={g:G,a:A,r:RD,none:GR};const L=D.map(d=>({d,h:health(d)[0],p:Math.round(progress(d)*100)})).sort((x,y)=>y.p-x.p||x.d.branch.localeCompare(y.d.branch));
@@ -621,7 +670,7 @@ $('#rows').addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(!f)
  tr.outerHTML=row(d);summary();if(f==='owner')filters();touch();
  if(f==='tvSt'&&d.tvSt===LOADED&&!d.proofs.some(p=>p.k==='tv'))toast('Marked as loaded. Add a photo of the screen with Add proof to close it off.')});
 $('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('[data-open]'))openD(tr.dataset.id);if(e.target.closest('[data-aud]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#audit');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-camp]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#campsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-dig]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#digsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-pv]'))openV(tr.dataset.id)});
-$('#regions').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(!r)return;const v=r.dataset.r;F.r=v&&F.r!==v?v:'';saveF();summary();filters();list();if(F.r)$('#tblwrap').scrollIntoView({behavior:'smooth'})});
+$('#regions').addEventListener('click',e=>{if(document.body.classList.contains('public'))return;const r=e.target.closest('[data-r]');if(!r)return;const v=r.dataset.r;F.r=v&&F.r!==v?v:'';saveF();summary();filters();list();if(F.r)setTab('dealers')});
 $('#fchip').addEventListener('click',e=>{if(e.target.id==='fclr'){F.r='';saveF();summary();filters();list()}});
 [['#q','q','input'],['#fr','r','change',1],['#fs','s','change'],['#fo','o','change'],['#fh','h','change']].forEach(([s,k,ev,sm])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;saveF();if(sm)summary();list()}));
 $('#fod').addEventListener('change',e=>{F.od=e.target.checked;saveF();list()});
@@ -699,7 +748,7 @@ document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.clo
  const v=el.textContent.replace(/\s+/g,' ').trim().slice(0,80),k=el.dataset.lab,def=el.dataset.def;S.settings.labels=S.settings.labels||{};
  const old=S.settings.labels[k]||def;if(!v||v===def)delete S.settings.labels[k];else S.settings.labels[k]=v;applyLabels();if((v||def)!==old)touch()});
 applyLabels();
-$('#pw').addEventListener('click',()=>{const has=S.dealers.find(d=>(d.proofs||[]).length);$('#proofwall').scrollIntoView({behavior:'smooth'});if(!has)toast('No proofs yet. Use Add proof on any dealer row to upload the first one.')});
+$('#pw').addEventListener('click',()=>setTab('assets'));
 $('#dpv').addEventListener('click',()=>{if(cur)openV(cur.id)});
 
 document.addEventListener('change',e=>{const r=e.target.closest&&e.target.closest('.arow');if(!r)return;if(e.target.classList.contains('ac')){const L=r.dataset.k==='tv'?cat().tv:r.dataset.k==='a0'?cat().a0:cat().nl;const v=e.target.value,k=r.dataset.k;e.target.className='ac '+(v?((k==='nl'?!['Empty stand','Other'].includes(v):k==='tv'?isTVcur(v):isKV(v))?'c-g':'c-a'):'');if(e.target.value)r.querySelector('.aseen input').checked=true}});
@@ -735,7 +784,7 @@ async function viewMonth(m){const snap=await getArchive(m).catch(()=>null);if(!s
 function backLive(){if(!LIVE)return;S.dealers=LIVE.dealers;S.month=LIVE.month;S.settings.catalog=LIVE.catalog;LIVE=null;applyCatalog();document.body.classList.remove('viewing');$('#vbar').hidden=true;all()}
 $('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)viewMonth(b.dataset.view)});
 $('#vback').addEventListener('click',backLive);
-$('#mon').addEventListener('click',()=>$('#history').scrollIntoView({behavior:'smooth'}));
+$('#mon').addEventListener('click',()=>setTab('history'));
 $('#closem').addEventListener('click',()=>{if(LIVE){toast('Go back to the live month first');return}if(!closeArm){closeArm=true;historyRender();setTimeout(()=>{closeArm=false;historyRender()},6000);return}closeMonth()});
 $('#catb').addEventListener('click',()=>libOpen());
 $('#catb_old')&&$('#catb_old').addEventListener('click',()=>{if(LIVE){toast('Go back to the live month to edit the content list');return}const f=$('#catf');f.elements.campaign.value=cat().campaign;f.elements.tv.value=cat().tv.join('\n');f.elements.a0.value=cat().a0.join('\n');f.elements.nl.value=cat().nl.join('\n');$('#catd').showModal()});
@@ -836,6 +885,14 @@ function campRender(){const el=$('#camplist');if(!el)return;const C=$('#fields')
 $('#fields').addEventListener('click',e=>{const C=$('#fields')._camp;if(!C)return;const b=e.target.closest('[data-st]');if(b){const id=b.closest('.crow').dataset.id;C[id]={st:b.dataset.st,d:today()};campRender();return}
  const ga=e.target.closest('.call');if(ga){e.preventDefault();actAssets().filter(a=>a.g===ga.dataset.g).forEach(a=>{if(((C[a.id]||{}).st||'Pending')==='Pending')C[a.id]={st:'Downloaded',d:today()}});campRender()}});
 
+
+/* tabs */
+function setTab(k,push){const TABS=['overview','dealers','assets','digital','history'],PUBT=['overview','history'];if(!document.querySelector('.tabp'))return;if(!TABS.includes(k))k='overview';if(document.body.classList.contains('public')&&!PUBT.includes(k))k='overview';
+ document.querySelectorAll('.tabp').forEach(s=>s.hidden=s.dataset.tab!==k);document.querySelectorAll('#tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ if(push!==false&&location.hash!=='#'+k)history.replaceState(null,'','#'+k);window.scrollTo({top:0})}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+window.addEventListener('hashchange',()=>setTab(location.hash.slice(1),false));
+document.addEventListener('click',e=>{const m=$('#menu');if(m&&m.open&&!e.target.closest('#menu'))m.open=false;document.querySelectorAll('details.more[open]').forEach(d=>{if(!e.target.closest('details.more'))d.open=false})});
 /* proofs */
 const KN=Object.fromEntries(KINDS);
 const AD={tv:['tvSt','tvAd'],a0:['a0Type','a0Ad'],bb:['bbHas','bbAd'],nl:['nlVeh','']};
