@@ -300,7 +300,8 @@ body.public #menu{display:none}
 .dcell{display:flex;align-items:center;justify-content:space-between;gap:6px}.dcell>div{display:grid;line-height:1.2}.dcell small{font-size:11.5px;color:var(--mut)}.dcell small.miss{color:#f0cc85}
 .ct{min-height:30px;width:30px;padding:0;border-radius:99px!important;font-size:13px;flex:none}
 .ctpop{position:fixed;z-index:60;width:300px;display:grid;gap:8px;padding:14px;border-radius:16px;background:linear-gradient(160deg,rgba(32,54,92,.94),rgba(22,38,68,.96));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(160,195,255,.2);box-shadow:0 24px 50px -20px rgba(0,6,20,.9)}
-.ctpop>small{color:var(--mut);margin-top:-6px}.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}.ctl span{grid-column:1/-1;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.ctl a{color:#9cc6ff;text-decoration:none;overflow-wrap:anywhere}.ctl .pf{min-height:28px;font-size:12px}
+.ctx{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--txt,#eaf1ff);cursor:pointer;font-size:13px;line-height:1}.ctx:hover{background:rgba(255,255,255,.14)}
+.ctpop>b{padding-right:34px}.ctpop>small{color:var(--mut);margin-top:-6px}.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}.ctl span{grid-column:1/-1;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.ctl a{color:#9cc6ff;text-decoration:none;overflow-wrap:anywhere}.ctl .pf{min-height:28px;font-size:12px}
 .rbar{display:flex;gap:10px;align-items:center;margin:2px 0 10px}.rseg button{min-height:34px;padding:0 16px}
 .step{border:1px solid rgba(160,195,255,.14);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03)}
 .step+.step{margin-top:4px}.sth{margin:0 0 10px!important;font-size:12px!important;letter-spacing:.12em!important;color:#a9c8f5!important;text-transform:uppercase}
@@ -933,16 +934,23 @@ document.addEventListener('click',e=>{const m=$('#menu');if(m&&m.open&&!e.target
 
 /* contact card */
 function ctPop(d,btn){const p=$('#ctpop'),tel=String(d.dpPhone||'').replace(/[^\d+]/g,'');
- p.innerHTML=`<b>${esc(d.branch.replace(/^Hyundai /,''))}</b><small>${esc(d.region)} · ${esc(d.group||'HASA')}</small>
+ if(!p.hidden&&p.dataset.id===d.id){p.hidden=true;return}p.dataset.id=d.id;
+ p.innerHTML=`<button type="button" class="ctx" data-ctclose aria-label="Close">✕</button><b>${esc(d.branch.replace(/^Hyundai /,''))}</b><small>${esc(d.region)} · ${esc(d.group||'HASA')}</small>
  <div class="ctl"><span>Dealer principal</span><b>${esc(d.dp||'Not on file')}</b></div>
  ${d.dpPhone?`<div class="ctl"><span>Mobile</span><a href="tel:${esc(tel)}">${esc(d.dpPhone)}</a><button type="button" class="pf" data-copy="${esc(d.dpPhone)}">Copy</button></div>`:''}
  ${d.dpEmail?`<div class="ctl"><span>Email</span><a href="mailto:${esc(d.dpEmail)}">${esc(d.dpEmail)}</a><button type="button" class="pf" data-copy="${esc(d.dpEmail)}">Copy</button></div>`:''}
  ${d.gm?`<div class="ctl"><span>General manager</span><b>${esc(d.gm)}</b></div>`:''}
  <button type="button" class="pf" data-ctopen="${esc(d.id)}">Open inventory check</button>`;
- const r=btn.getBoundingClientRect();p.hidden=false;const w=p.offsetWidth;p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';p.style.top=(r.bottom+8)+'px'}
-document.addEventListener('click',async e=>{const p=$('#ctpop');if(!p||p.hidden)return;const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('Copied')}catch(x){}return}
- const o=e.target.closest('[data-ctopen]');if(o){p.hidden=true;openD(o.dataset.ctopen);return}if(!e.target.closest('#ctpop')&&!e.target.closest('[data-ct]'))p.hidden=true});
-window.addEventListener('scroll',()=>{const p=$('#ctpop');if(p)p.hidden=true},true);
+ const r=btn.getBoundingClientRect();p.hidden=false;const w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';let t=r.bottom+8;if(t+h>innerHeight-12)t=Math.max(12,r.top-h-8);p.style.top=t+'px'}
+function ctClose(){const p=$('#ctpop');if(p){p.hidden=true;p.dataset.id=''}}
+document.addEventListener('click',async e=>{const p=$('#ctpop');if(!p||p.hidden)return;
+ if(e.target.closest('[data-ctclose]')){ctClose();return}
+ const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('Copied')}catch(x){toast('Copy blocked – select and copy')}return}
+ if(e.target.closest('#ctpop a')){setTimeout(ctClose,150);return}
+ const o=e.target.closest('[data-ctopen]');if(o){ctClose();openD(o.dataset.ctopen);return}if(!e.target.closest('#ctpop')&&!e.target.closest('[data-ct]'))ctClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ctClose()});
+window.addEventListener('blur',()=>setTimeout(ctClose,0));
+window.addEventListener('scroll',e=>{if(e.target&&e.target.closest&&e.target.closest('#ctpop'))return;ctClose()},true);
 /* region switch */
 function rsegRender(){const el=$('#rseg');if(!el)return;el.innerHTML=[['','All'],['Gauteng','Gauteng'],['KZN','KZN'],['Western Cape','Western Cape']].map(([v,l])=>`<button type="button" data-rg="${v}" class="${(F.rg||'')===v&&!F.r?'on':''}">${l}</button>`).join('')}
 $('#rseg').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;F.rg=b.dataset.rg;F.r='';saveF();summary();filters();list()});
