@@ -291,6 +291,25 @@ body.public .seg2 [data-tab=dealers],body.public .seg2 [data-tab=assets],body.pu
 body.public #menu{display:none}
 #dleg{display:none!important}
 .reg{grid-template-columns:110px minmax(60px,1fr) auto}
+
+/* ===== inventory-flow table + drawer ===== */
+#tbl tr.grp th{position:sticky;top:0;z-index:4;left:auto;box-shadow:none;height:26px;padding:4px 10px;font-size:10.5px;letter-spacing:.14em;color:#8fb4e8;border-bottom:1px solid rgba(160,195,255,.14);text-align:left}
+#tbl tr.grp th:first-child{left:0;z-index:5}
+#tbl thead tr:last-child th{top:26px}
+#tbl tr.grp th.g-print{box-shadow:inset 0 2px 0 #1a8cff}#tbl tr.grp th.g-digital{box-shadow:inset 0 2px 0 #7a6fd0}#tbl tr.grp th.g-tv{box-shadow:inset 0 2px 0 #00aad2}#tbl tr.grp th.g-billboard{box-shadow:inset 0 2px 0 #d9a441}#tbl tr.grp th.g-nline{box-shadow:inset 0 2px 0 #34c27a}#tbl tr.grp th.g-engagement{box-shadow:inset 0 2px 0 #8b939e}
+.dcell{display:flex;align-items:center;justify-content:space-between;gap:6px}.dcell>div{display:grid;line-height:1.2}.dcell small{font-size:11.5px;color:var(--mut)}.dcell small.miss{color:#f0cc85}
+.ct{min-height:30px;width:30px;padding:0;border-radius:99px!important;font-size:13px;flex:none}
+.ctpop{position:fixed;z-index:60;width:300px;display:grid;gap:8px;padding:14px;border-radius:16px;background:linear-gradient(160deg,rgba(32,54,92,.94),rgba(22,38,68,.96));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(160,195,255,.2);box-shadow:0 24px 50px -20px rgba(0,6,20,.9)}
+.ctpop>small{color:var(--mut);margin-top:-6px}.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}.ctl span{grid-column:1/-1;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.ctl a{color:#9cc6ff;text-decoration:none;overflow-wrap:anywhere}.ctl .pf{min-height:28px;font-size:12px}
+.rbar{display:flex;gap:10px;align-items:center;margin:2px 0 10px}.rseg button{min-height:34px;padding:0 16px}
+.step{border:1px solid rgba(160,195,255,.14);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.step+.step{margin-top:4px}.sth{margin:0 0 10px!important;font-size:12px!important;letter-spacing:.12em!important;color:#a9c8f5!important;text-transform:uppercase}
+.step[data-s=print] .sth{color:#7fb8ff!important}.step[data-s=digital] .sth{color:#b2a8f2!important}.step[data-s=tv] .sth{color:#6fd6ef!important}.step[data-s=bb] .sth{color:#f0cc85!important}.step[data-s=nl] .sth{color:#8fe0b4!important}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.sgrid label{display:grid;gap:4px;font-size:12.5px;color:var(--mut)}.sgrid .full{grid-column:1/-1}
+.csub{margin-top:10px}.csub>b{font-size:12.5px;color:var(--mut);font-weight:500}
+.qact{display:flex;gap:8px;margin-top:10px}.qact .btn{display:inline-flex;align-items:center;text-decoration:none;min-height:36px}
+.adet2{margin-top:10px}.adet2>summary{cursor:pointer;font-size:13px;color:var(--mut);padding:6px 0}.adet2 #audit h3{display:none}
+@media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -338,6 +357,7 @@ body.public #menu{display:none}
  </section>
 
  <section class="tabp" data-tab="dealers">
+  <div class="rbar"><div class="seg2 rseg" id="rseg"></div></div>
   <div class="filters">
    <input id="q" type="search" placeholder="Search dealer, contact or note" aria-label="Search">
    <select id="fr" aria-label="Region"></select>
@@ -345,14 +365,15 @@ body.public #menu{display:none}
    <details class="menu more"><summary>More filters</summary><div class="mpop">
     <select id="fs" aria-label="Register status"></select>
     <select id="fo" aria-label="HQ owner"></select>
+    <select id="fg" aria-label="Group"></select>
     <label class="chk"><input type="checkbox" id="fod"> No follow-up in 14+ days</label>
    </div></details>
   </div>
   <datalist id="ownlist"></datalist>
   <div id="fchip"></div>
  <div class="hleg"><span><i style="background:#34c27a"></i>All items aligned</span><span><i style="background:#d9a441"></i>Briefed, some items open</span><span><i style="background:#df6150"></i>Outstanding, no follow-up in 14+ days</span><span><i style="background:#3a3f47"></i>Not started</span></div>
- <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr>
-  <th>Dealer</th><th>Region</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th class="n" title="A0 clip-on poster frames (edit the count)">A0</th><th class="n" title="N-Line branded display spaces (edit the count)">NL</th><th>Register</th><th>HQ owner</th><th>Last follow-up</th><th>A0 posters</th><th>Billboard</th><th>TV content</th><th>N-Line vehicle</th><th>Asset audit</th><th>Campaign assets</th><th>Digital</th>
+ <div class="scroll" id="tblwrap"><table id="tbl"><colgroup id="cg"></colgroup><thead><tr class="grp"><th colspan="2" class="g-"></th><th colspan="3" class="g-print">Print</th><th colspan="2" class="g-digital">Digital</th><th colspan="2" class="g-tv">TV</th><th colspan="1" class="g-billboard">Billboard</th><th colspan="2" class="g-nline">N-Line</th><th colspan="4" class="g-engagement">Engagement</th></tr><tr>
+  <th>Dealer</th><th>Region</th><th class="n" title="A0 snapper frames (edit the count)">A0</th><th>A0 posters</th><th>Print kit</th><th>Digital assets</th><th>Support</th><th class="n" title="TV / digital screens (edit the count)">TV</th><th>TV content</th><th>Billboard</th><th class="n" title="N-Line stands (edit the count)">NL</th><th>Vehicle</th><th>Register</th><th>HQ owner</th><th>Follow-up</th><th>Asset audit</th>
  </tr></thead><tbody id="rows"></tbody></table></div>
   <p class="note" id="foot"></p>
  </section>
@@ -432,6 +453,7 @@ body.public #menu{display:none}
  <div class="llist" id="llist"></div>
  <div class="df"><span class="note" style="margin:0">Switched-off assets stay on record but leave the dropdowns.</span><span style="display:flex;gap:10px"><button type="button" id="lcancel">Cancel</button><button type="button" class="pri" id="lapply">Apply</button></span></div>
 </dialog>
+<div id="ctpop" class="ctpop" hidden></div>
 <dialog id="kd"><form id="kf">
  <div class="dh"><h2>Editor login</h2><p>Enter your password to see the full dealer detail, audits and photos, and to make changes.</p></div>
  <div class="form">
@@ -460,6 +482,7 @@ const TVS=['No action yet','Briefed – pending','Content shared',LOADED,'No scr
 const TVSC={'No action yet':GR,'Briefed – pending':A,'Content shared':'#e0b964',[LOADED]:G,'No screen':DK};
 let NLV=['','Venue N Line','Creta N Line','Tucson N Line','Grand i10','i20','Venue','Creta','Tucson','Alcazar','Santa Fe','Palisade','Staria','Other'];
 const KINDS=[['bb','Billboard'],['a0','A0 snapper frame'],['nl','N-Line display'],['tv','TV / digital screen']];
+const GROUPS=['HASA','Independent','Motus'];
 const BBT=['','Pylon / totem','Wall-mounted static','Rooftop static','Freestanding static','LED digital'];
 let S=JSON.parse($('#state').textContent);
 let editMode=false;
@@ -475,7 +498,7 @@ function migrate(s){
   if(d.bbHas===undefined)d.bbHas=d.bb>0?'Yes':d.bb===0?'No':'';
   if(d.tvSt===undefined)d.tvSt=['Uploaded & live','Running'].includes(d.screensSt)?LOADED:['Downloaded','Content sent'].includes(d.screensSt)?'Content shared':d.screensSt==='No screen'?'No screen':'No action yet';
   if(d.nlVeh===undefined)d.nlVeh=NLV.includes(d.nlineVeh)?d.nlineVeh:'';
-  d.proofs=d.proofs||[];d.log=d.log||[];for(const k of['tvAd','a0Ad','bbAd','owner','lastContact'])d[k]=d[k]||'';d.assets=d.assets||{};d.digital=d.digital||[];
+  d.proofs=d.proofs||[];d.log=d.log||[];for(const k of['tvAd','a0Ad','bbAd','owner','lastContact'])d[k]=d[k]||'';d.assets=d.assets||{};d.digital=d.digital||[];d.group=d.group||'HASA';d.dp=d.dp||d.contact||'';d.dpPhone=d.dpPhone||d.phone||'';d.dpEmail=d.dpEmail||d.email||'';d.gm=d.gm||'';
  }
  s.month=s.month||new Date().toISOString().slice(0,7);s.history=s.history||[];s.settings=s.settings||{};return s}
 migrate(S);
@@ -505,6 +528,8 @@ const isKV=v=>!!v&&((S.settings.catalog&&S.settings.catalog.curA0)||[]).includes
 const isTVcur=v=>!!v&&((S.settings.catalog&&S.settings.catalog.curTV)||[]).includes(v);
 /* per-dealer tracking */
 const campOf=d=>{d.camp=d.camp||{};return d.camp};
+const acat=a=>a.feeds.includes('tv')?'dig':'print';
+function campCat(d,k){const L=actAssets().filter(a=>acat(a)===k);let live=0,dl=0;L.forEach(a=>{const s=(campOf(d)[a.id]||{}).st;if(s==='Live')live++;else if(s==='Downloaded')dl++});return{n:L.length,live,dl}}
 function campStats(d){const L=actAssets();let live=0,dl=0;L.forEach(a=>{const s=(campOf(d)[a.id]||{}).st;if(s==='Live')live++;else if(s==='Downloaded')dl++});return{n:L.length,live,dl}}
 function assetStats(a){let live=0,dl=0;const pend=[];S.dealers.forEach(d=>{const s=(campOf(d)[a.id]||{}).st;if(s==='Live')live++;else if(s==='Downloaded')dl++;else pend.push(d)});return{live,dl,pend}}
 function applyCatalog(){S.settings=S.settings||{};S.settings.catalog=libCatalog();A0T=['',...S.settings.catalog.a0];KV=A0T[1]||'';NLV=['',...S.settings.catalog.nl]}
@@ -552,7 +577,7 @@ const cls=v=>'';
 const opts=(list,v)=>(v&&!list.includes(v)?[v,...list]:list).map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc(o||'Select…')}</option>`).join('');
 const fmtD=s=>s?new Date(s+'T00:00').toLocaleDateString('en-ZA',{day:'numeric',month:'short'}):'';
 const owners=()=>[...new Set(S.dealers.map(d=>d.owner).filter(Boolean))].sort();
-let F={q:'',r:'',s:'',o:'',od:false,h:''};
+let F={q:'',r:'',rg:'',g:'',s:'',o:'',od:false,h:''};
 try{Object.assign(F,JSON.parse(sessionStorage.getItem('dbat-f')||'{}'))}catch(e){}
 function saveF(){try{sessionStorage.setItem('dbat-f',JSON.stringify(F))}catch(e){}}
 
@@ -594,26 +619,29 @@ function summary(){
 }
 
 const num=(f,v)=>`<input type="number" min="0" inputmode="numeric" data-f="${f}" value="${esc(v??'')}" placeholder="?" aria-label="${f}">`;
-function row(d){const [h,ht]=health(d),od=overdue(d);
- return `<tr data-id="${esc(d.id)}" class="h-${h}"><td title="${esc(ht)}"><button class="bn" data-open type="button">${esc(d.branch.replace(/^Hyundai /,''))}</button></td><td>${esc(d.region)}</td>
- <td class="n">${num('screens',d.screens)}</td><td class="n">${num('a0',d.a0)}</td><td class="n">${num('nline',d.nline)}</td>
+function row(d){const [h,ht]=health(d),od=overdue(d),a=audit(d),an=a.tv.n+a.a0.n+a.nl.n,cp=campCat(d,'print'),cd=campCat(d,'dig'),o=digOpen(d),sv=(d.digital||[]).length-o;
+ const chip=(c,lbl,attr)=>c.n?`<button type="button" class="pf aud ${c.live===c.n?'c-g':(c.live||c.dl)?'c-a':''}" ${attr}>${c.live}/${c.n} ${lbl}</button>`:'<span class="empty">–</span>';
+ return `<tr data-id="${esc(d.id)}" class="h-${h}"><td title="${esc(ht)}"><div class="dcell"><div><button class="bn" data-open type="button">${esc(d.branch.replace(/^Hyundai /,''))}</button>${d.dp?`<small>${esc(d.dp)}</small>`:'<small class="miss">No DP on file</small>'}</div><button type="button" class="ct" data-ct title="Contact ${esc(d.dp||'')}" aria-label="Contact">☎</button></div></td><td>${esc(d.region)}</td>
+ <td class="n">${num('a0',d.a0)}</td>
+ <td><select data-f="a0Type" class="${cc('a0Type',d)}" title="${esc(d.a0Ad)}">${opts(A0T,d.a0Type)}</select></td>
+ <td>${chip(cp,'printed','data-camp')}</td>
+ <td>${chip(cd,'loaded','data-camp')}</td>
+ <td>${o?`<button type="button" class="pf aud c-r" data-dig>${o} open</button>`:sv?`<button type="button" class="pf aud c-g" data-dig>✓ ${sv}</button>`:'<button type="button" class="pf" data-dig>+ Add</button>'}</td>
+ <td class="n">${num('screens',d.screens)}</td>
+ <td><select data-f="tvSt" class="${cc('tvSt',d)}">${opts(TVS,d.tvSt)}</select></td>
+ <td><select data-f="bbHas" class="${cc('bbHas',d)}">${opts(BBH,d.bbHas)}</select></td>
+ <td class="n">${num('nline',d.nline)}</td>
+ <td><select data-f="nlVeh" class="${cc('nlVeh',d)}">${opts(NLV,d.nlVeh)}</select></td>
  <td><select data-f="reg" class="${cc('reg',d)}">${opts(REG,d.reg)}</select></td>
  <td><input type="text" data-f="owner" class="${cc('owner',d)}" list="ownlist" value="${esc(d.owner)}" placeholder="Type name" autocomplete="off"></td>
  <td><input type="date" data-f="lastContact" value="${esc(d.lastContact)}" max="${today()}" class="${cc('lastContact',d)}" title="${od?'No follow-up in 14+ days':''}"></td>
- <td><select data-f="a0Type" class="${cc('a0Type',d)}" title="${esc(d.a0Ad)}">${opts(A0T,d.a0Type)}</select></td>
- <td><select data-f="bbHas" class="${cc('bbHas',d)}">${opts(BBH,d.bbHas)}</select></td>
- <td><select data-f="tvSt" class="${cc('tvSt',d)}">${opts(TVS,d.tvSt)}</select></td>
- <td><select data-f="nlVeh" class="${cc('nlVeh',d)}">${opts(NLV,d.nlVeh)}</select></td>
- <td>${(()=>{const a=audit(d),n=a.tv.n+a.a0.n+a.nl.n;return n?`<button type="button" class="pf aud ${auditCls(a)}" data-aud title="Seen this month">TV ${a.tv.seen}/${a.tv.n} · A0 ${a.a0.seen}/${a.a0.n} · NL ${a.nl.seen}/${a.nl.n}</button>`:'<span class="empty">No assets</span>'})()}</td>
- <td>${(()=>{const c=campStats(d);return c.n?`<button type="button" class="pf aud ${c.live===c.n?'c-g':(c.live||c.dl)?'c-a':''}" data-camp>${c.live}/${c.n} live${c.dl?` · ${c.dl} dl`:''}</button>`:'<span class="empty">–</span>'})()}</td>
- <td>${(()=>{const o=digOpen(d),s=(d.digital||[]).length-o;return o?`<button type="button" class="pf aud c-r" data-dig>${o} open</button>`:s?`<button type="button" class="pf aud c-g" data-dig>✓ ${s} solved</button>`:'<button type="button" class="pf" data-dig>+ Add</button>'})()}</td>
-</tr>`;
+ <td>${an?`<button type="button" class="pf aud ${auditCls(a)}" data-aud title="Seen this month">${a.tv.seen+a.a0.seen+a.nl.seen}/${an} seen</button>`:'<span class="empty">–</span>'}</td></tr>`;
 }
 function list(){
  const q=F.q.toLowerCase();
- const L=S.dealers.filter(d=>(!F.r||d.region===F.r)&&(!F.s||d.reg===F.s)&&(!F.o||d.owner===F.o)&&(!F.h||health(d)[0]===F.h)&&(!F.od||overdue(d))&&(!q||[d.branch,d.contact,d.notes,d.email,d.owner,d.nlVeh,d.a0Ad].join(' ').toLowerCase().includes(q)));
- $('#rows').innerHTML=L.length?L.map(row).join(''):'<tr><td colspan="15" class="empty">No dealers match these filters.</td></tr>';
- $('#fchip').innerHTML=F.r?`<button type="button" class="pf fchip" id="fclr">Showing: ${esc(F.r)} ✕</button>`:'';
+ const L=S.dealers.filter(d=>(!F.rg||String(d.region).startsWith(F.rg))&&(!F.g||d.group===F.g)&&(!F.r||d.region===F.r)&&(!F.s||d.reg===F.s)&&(!F.o||d.owner===F.o)&&(!F.h||health(d)[0]===F.h)&&(!F.od||overdue(d))&&(!q||[d.branch,d.dp,d.gm,d.dpEmail,d.notes,d.owner,d.nlVeh,d.a0Ad].join(' ').toLowerCase().includes(q)));
+ $('#rows').innerHTML=L.length?L.map(row).join(''):'<tr><td colspan="16" class="empty">No dealers match these filters.</td></tr>';
+ rsegRender();$('#fchip').innerHTML=F.r?`<button type="button" class="pf fchip" id="fclr">Showing: ${esc(F.r)} ✕</button>`:'';
  $('#ownlist').innerHTML=owners().map(o=>`<option value="${esc(o)}">`).join('');
  $('#foot').textContent=`Showing ${L.length} of ${S.dealers.length} dealers. Edit the TV, A0 and NL counts straight in the table; the charts update as you type. Click a dealer name for contacts, poster details, billboard details, proofs and the engagement log.${S.updated?' Last saved '+new Date(S.updated).toLocaleString('en-ZA',{dateStyle:'medium',timeStyle:'short'})+(S.updatedBy?' by '+S.updatedBy:'')+'.':''}`;
 }
@@ -623,9 +651,10 @@ function filters(){
  $('#fs').innerHTML='<option value="">Any register status</option>'+REG.map(r=>`<option${r===F.s?' selected':''}>${r}</option>`).join('');
  $('#fo').innerHTML='<option value="">Any owner</option>'+owners().map(r=>`<option${r===F.o?' selected':''}>${esc(r)}</option>`).join('');
  $('#fh').innerHTML=[['','Any dealer status'],['g','All items aligned'],['a','Briefed, some items open'],['r','Outstanding, 14+ days'],['none','Not started']].map(([v,l])=>`<option value="${v}"${v===F.h?' selected':''}>${l}</option>`).join('');
+ const gs=[...new Set(S.dealers.map(d=>d.group||'HASA'))];$('#fg').innerHTML='<option value="">All groups</option>'+GROUPS.filter(g=>gs.includes(g)||g==='HASA').map(g=>`<option${g===F.g?' selected':''}>${g}</option>`).join('');
  $('#q').value=F.q;$('#fod').checked=F.od;$('#deadline').value=S.settings.deadline;
 }
-function all(){applyCatalog();applyMode();summary();filters();list();wall();historyRender();digPanel();libBar()}
+function all(){applyCatalog();applyMode();summary();filters();list();rsegRender();wall();historyRender();digPanel();libBar()}
 
 /* saving: Supabase holds the data; only the signed-in editor can read the full tracker or write */
 let timer=null,pending=false,dialogOpen=false,base='',EDIT=false,USER=null,KEY=null,ENAME='';
@@ -671,28 +700,34 @@ $('#rows').addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(!f)
  if(String(old??'')!==String(d[f]??''))d.log.unshift({d:today(),t:`${NAMES[f]||f} → ${d[f]===''||d[f]==null?'cleared':d[f]}`});
  tr.outerHTML=row(d);summary();if(f==='owner')filters();touch();
  if(f==='tvSt'&&d.tvSt===LOADED&&!d.proofs.some(p=>p.k==='tv'))toast('Marked as loaded. Add a photo of the screen with Add proof to close it off.')});
-$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('[data-open]'))openD(tr.dataset.id);if(e.target.closest('[data-aud]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#audit');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-camp]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#campsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-dig]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#digsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-pv]'))openV(tr.dataset.id)});
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('[data-open]'))openD(tr.dataset.id);if(e.target.closest('[data-aud]')){openD(tr.dataset.id);setTimeout(()=>{const dd=$('.adet2');if(dd){dd.open=true;dd.scrollIntoView({behavior:'smooth'})}},80)}if(e.target.closest('[data-ct]')){ctPop(S.dealers.find(x=>x.id===tr.dataset.id),e.target.closest('[data-ct]'));return}if(e.target.closest('[data-camp]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#campsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-dig]')){openD(tr.dataset.id);setTimeout(()=>{const a=$('#digsec');if(a)a.scrollIntoView({behavior:'smooth'})},80)}if(e.target.closest('[data-pv]'))openV(tr.dataset.id)});
 $('#regions').addEventListener('click',e=>{if(document.body.classList.contains('public'))return;const r=e.target.closest('[data-r]');if(!r)return;const v=r.dataset.r;F.r=v&&F.r!==v?v:'';saveF();summary();filters();list();if(F.r)setTab('dealers')});
 $('#fchip').addEventListener('click',e=>{if(e.target.id==='fclr'){F.r='';saveF();summary();filters();list()}});
-[['#q','q','input'],['#fr','r','change',1],['#fs','s','change'],['#fo','o','change'],['#fh','h','change']].forEach(([s,k,ev,sm])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;saveF();if(sm)summary();list()}));
+[['#q','q','input'],['#fr','r','change',1],['#fs','s','change'],['#fo','o','change'],['#fh','h','change'],['#fg','g','change']].forEach(([s,k,ev,sm])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;if(k==='r'&&F.r)F.rg='';saveF();if(sm)summary();list();rsegRender()}));
 $('#fod').addEventListener('change',e=>{F.od=e.target.checked;saveF();list()});
 $('#deadline').addEventListener('change',e=>{if(e.target.value){S.settings.deadline=e.target.value;summary();touch()}});
 
 /* dialog */
 let cur=null,delArm=false;
-const FIELDS=[['h','Asset count'],['screens','TV / digital screens','num'],['a0','A0 clip-on frames','num'],['nline','N-Line display spaces','num'],['bbHas','Billboard on premises?','sel',BBH],['bbType','Billboard type','sel',BBT],['bbSize','Billboard size (e.g. 6m x 3m)','txt'],
- ['h','Engagement'],['owner','HQ owner (type a name)','txt'],['reg','Register status','sel',REG],['contact','Dealer contact person','txt'],['phone','Phone','txt'],['email','Email','txt'],['lastContact','Last follow-up','date'],
- ['h','Rollout and content'],['a0Type','A0 posters: content type','sel',A0T],['a0Ad','A0 poster detail (e.g. Creta N Line, December specials)','txt'],['tvSt','TV content','sel',TVS],['tvAd','Advert / TVC on screens','txt'],['bbAd','Advert on billboard','txt'],['nlVeh','N-Line champion vehicle this month','sel',NLV],
- ['h','Identity'],['branch','Dealer name','txt'],['region','Region','txt'],['notes','Notes','area']];
+const SECS=()=>[
+ ['contact','Dealer principal',[['dp','Dealer principal','txt'],['dpPhone','Mobile','txt'],['dpEmail','Email','txt'],['gm','General manager','txt'],['group','Group','sel',GROUPS]]],
+ ['print','Step 1 · Print',[['a0','A0 snapper frames on site','num'],['a0Type','A0 poster showing now','sel',A0T],['a0Ad','Poster detail (e.g. Creta, December offer)','txt']]],
+ ['digital','Step 2 · Digital',[]],
+ ['tv','Step 3 · TV / digital screens',[['screens','Screens on site','num'],['tvSt','Content status','sel',TVS],['tvAd','Advert / TVC showing','txt']]],
+ ['bb','Step 4 · Billboard',[['bbHas','Billboard on premises?','sel',BBH],['bbType','Type','sel',BBT],['bbSize','Size (e.g. 6m x 3m)','txt'],['bbAd','Advert showing','txt']]],
+ ['nl','Step 5 · N-Line stand',[['nline','N-Line stands','num'],['nlVeh','Champion vehicle this month','sel',NLV]]],
+ ['eng','Engagement & notes',[['reg','Register status','sel',REG],['owner','HQ owner','txt'],['lastContact','Last follow-up','date'],['branch','Dealer name','txt'],['region','Region','txt'],['notes','Notes','area']]]];
+function fieldsFlat(){return SECS().flatMap(s=>s[2])}
 function openD(id){
  cur=id?S.dealers.find(d=>d.id===id):null;const d=cur||{region:F.r||'',branch:'',screens:0,a0:0,nline:0,reg:'Pending',a0Type:'',bbHas:'',tvSt:'No action yet',nlVeh:'',owner:'',lastContact:'',proofs:[],log:[]};
  $('#dt').textContent=cur?d.branch:'New dealer';$('#dsub').textContent=cur?`${d.region} · ${(d.proofs||[]).length} proofs · last follow-up ${d.lastContact?fmtD(d.lastContact):'none yet'}`:'Add a dealership to the register';
- $('#fields').innerHTML=FIELDS.map(([k,l,t,L])=>{if(k==='h')return`<h3>${l}</h3>`;const v=d[k]??'';
-  const inp=t==='sel'?`<select name="${k}">${opts(L,v)}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t==='num'?'number':t==='date'?'date':'text'}" ${t==='num'?'min="0"':''} value="${esc(v)}">`;
-  return `<label class="${t==='area'?'full':''}">${l}${inp}</label>`}).join('')+
-  `<div class="log"><h3 style="margin:10px 0 6px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.1em">Engagement log</h3><div class="logadd"><input id="ln" placeholder="e.g. Called GM, billboard is a 2-sided pylon"><button type="button" id="la">Add</button></div><ul id="ll">${(d.log||[]).map(x=>`<li><b>${esc(fmtD(x.d))}</b>${esc(x.t)}</li>`).join('')||'<li class="empty">No activity yet.</li>'}</ul></div>`;
- $('#fields').insertAdjacentHTML('beforeend',auditHTML(d)+campHTML(d)+digHTML(d));$('#fields')._camp=JSON.parse(JSON.stringify(cur?campOf(cur):{}));campRender();$('#fields')._dig=JSON.parse(JSON.stringify(d.digital||[]));digRender();if(LIVE)$('#fields').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
- $('#fields').insertAdjacentHTML('beforeend',`<div class="log"><h3 style="margin:10px 0 0;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.1em">Proof of execution</h3><div class="ptiles" id="ptiles"></div></div>`);
+ const fld=([k,l,t,L])=>{const v=d[k]??'';const inp=t==='sel'?`<select name="${k}">${opts(L,v)}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t==='num'?'number':t==='date'?'date':'text'}" ${t==='num'?'min="0"':''} value="${esc(v)}">`;return `<label class="${t==='area'?'full':''}">${l}${inp}</label>`};
+ const tel=String(d.dpPhone||'').replace(/[^\d+]/g,''),quick=cur?`<div class="qact">${tel?`<a class="btn" href="tel:${esc(tel)}">Call ${esc(d.dpPhone)}</a>`:''}${d.dpEmail?`<a class="btn" href="mailto:${esc(d.dpEmail)}">Email</a>`:''}</div>`:'';
+ const extra={contact:quick,print:cur?'<div class="csub"><b>Print kit</b><div id="camp-print"></div></div>':'',digital:cur?'<div class="csub"><b>Digital assets loaded</b><div id="camp-dig"></div></div>'+digHTML(d):'<p class="note">Save the dealer first.</p>',nl:cur?`<details class="adet2"><summary>Asset-by-asset audit (optional)</summary>${auditHTML(d)}</details>`:''};
+ $('#fields').innerHTML=SECS().map(([k,title,F])=>`<section class="step full" data-s="${k}" ${k==='print'?'id="campsec"':''}><h3 class="sth">${title}</h3>${F.length?`<div class="sgrid">${F.map(fld).join('')}</div>`:''}${extra[k]||''}</section>`).join('')+
+  `<div class="log"><h3 class="ah">Engagement log</h3><div class="logadd"><input id="ln" placeholder="e.g. Called the DP, billboard is a 2-sided pylon"><button type="button" id="la">Add</button></div><ul id="ll">${(d.log||[]).map(x=>`<li><b>${esc(fmtD(x.d))}</b>${esc(x.t)}</li>`).join('')||'<li class="empty">No activity yet.</li>'}</ul></div>`;
+ $('#fields')._camp=JSON.parse(JSON.stringify(cur?campOf(cur):{}));campRender();$('#fields')._dig=JSON.parse(JSON.stringify(d.digital||[]));digRender();if(LIVE)$('#fields').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
+ $('#fields').insertAdjacentHTML('beforeend',`<div class="log"><h3 class="ah">Proof of execution</h3><div class="ptiles" id="ptiles"></div></div>`);
  $('#fields')._log=[...(d.log||[])];ptiles(cur);
  delArm=false;$('#del').textContent='Delete dealer';$('#del').style.display=cur?'':'none';$('#dpv').style.display=cur?'':'none';
  dialogOpen=true;$('#dlg').showModal();
@@ -705,7 +740,7 @@ $('#cancel').addEventListener('click',closeD);
 $('#dlg').addEventListener('cancel',()=>{dialogOpen=false;if(pending)touch()});
 $('#df').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData($('#df'));
  const d=cur||{id:'d'+Date.now().toString(36),log:[],proofs:[]};
- for(const[k,,t]of FIELDS){if(k==='h')continue;let v=fd.get(k);if(t==='num')v=v===''?(['screens','a0','nline'].includes(k)?0:null):+v;else if(typeof v==='string')v=v.trim();if(k==='owner'&&v!==d.owner)d.ownerSet=true;d[k]=v}
+ for(const[k,,t]of fieldsFlat()){if(k==='h')continue;let v=fd.get(k);if(t==='num')v=v===''?(['screens','a0','nline'].includes(k)?0:null):+v;else if(typeof v==='string')v=v.trim();if(k==='owner'&&v!==d.owner)d.ownerSet=true;d[k]=v}
  if(LIVE){closeD();return}
  if(!d.branch.trim()){toast('Give the dealer a name first');return}
  if(cur){readAudit(d);{const b=JSON.stringify(campOf(d)),a2=JSON.stringify($('#fields')._camp||{});if(b!==a2){d.camp=$('#fields')._camp;d.log.unshift({d:today(),t:'Campaign assets updated'})}}const before=JSON.stringify(d.digital||[]),after=JSON.stringify($('#fields')._dig||[]);if(before!==after){d.digital=$('#fields')._dig;d.log.unshift({d:today(),t:'Digital support updated'})}}
@@ -723,12 +758,12 @@ $('#kf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  USER=data.user;if(!(await checkEditor())){await SB.auth.signOut();USER=null;$('#kmsg').textContent='This account is not on the editor list.';return}
  EDIT=true;$('#kd').close();applyRO();await loadFull();st('Logged in · changes save automatically');toast('Logged in. Full detail unlocked.')});
 /* resizable columns: drag the line at a header's right edge, or focus it and use the arrow keys */
-const COLW=[160,110,62,62,62,140,130,140,200,120,160,160,200,150,120];
+const COLW=[190,110,58,180,120,120,96,58,170,120,58,150,140,130,140,110];
 let CW=null;try{CW=JSON.parse(localStorage.getItem('dbat-cw')||'null')}catch(e){}
 if(!Array.isArray(CW)||CW.length!==COLW.length)CW=[...COLW];
 const saveW=()=>{try{localStorage.setItem('dbat-cw',JSON.stringify(CW))}catch(e){}};
 function applyW(){$('#cg').innerHTML=CW.map(w=>`<col style="width:${w}px">`).join('');$('#tbl').style.width=CW.reduce((a,b)=>a+b,0)+'px';$('#tbl').style.setProperty('--c0',CW[0]+'px')}
-document.querySelectorAll('#tbl thead th').forEach((th,i)=>{const s=document.createElement('span');s.dataset.lab='col-'+i;s.textContent=th.textContent;th.textContent='';th.appendChild(s);const h=document.createElement('span');h.className='rz';h.tabIndex=0;h.dataset.i=i;h.setAttribute('role','separator');h.setAttribute('aria-label','Resize '+th.textContent+' column');th.appendChild(h)});
+document.querySelectorAll('#tbl thead tr:last-child th').forEach((th,i)=>{const s=document.createElement('span');s.dataset.lab='col-'+i;s.textContent=th.textContent;th.textContent='';th.appendChild(s);const h=document.createElement('span');h.className='rz';h.tabIndex=0;h.dataset.i=i;h.setAttribute('role','separator');h.setAttribute('aria-label','Resize '+th.textContent+' column');th.appendChild(h)});
 let drag=null;
 $('#tbl').addEventListener('pointerdown',e=>{const h=e.target.closest('.rz');if(!h)return;e.preventDefault();drag={i:+h.dataset.i,x:e.clientX,w:CW[+h.dataset.i],h};h.classList.add('on');document.body.classList.add('resizing');try{h.setPointerCapture(e.pointerId)}catch(x){}});
 window.addEventListener('pointermove',e=>{if(!drag)return;CW[drag.i]=Math.max(44,Math.min(520,Math.round(drag.w+e.clientX-drag.x)));applyW()});
@@ -881,11 +916,11 @@ $('#lapply').addEventListener('click',()=>{S.settings.library=LIBW;applyCatalog(
 document.addEventListener('click',e=>{if(e.target.id==='libopen')libOpen()});
 /* dealer section */
 function campHTML(d){if(!d.id)return '';return `<div class="log" id="campsec"><h3 class="ah">Campaign assets · ${esc(mLabel(S.month))}</h3><p class="note" style="margin:2px 0 8px">Tap where this dealer is with each asset. Load new assets in the Asset library.</p><div id="camplist"></div></div>`}
-function campRender(){const el=$('#camplist');if(!el)return;const C=$('#fields')._camp,L=actAssets(),groups=[...new Set(L.map(a=>a.g))];
- el.innerHTML=L.length?groups.map(g=>{const A=L.filter(a=>a.g===g),live=A.filter(a=>(C[a.id]||{}).st==='Live').length;return `<details class="cgrp" ${live<A.length?'open':''}><summary><b>${esc(g)}</b><span>${live}/${A.length} printed / uploaded</span><button type="button" class="pf call" data-g="${esc(g)}">All downloaded</button></summary>`+
-  A.map(a=>{const s=(C[a.id]||{}).st||'Pending',dt=(C[a.id]||{}).d;return `<div class="crow" data-id="${esc(a.id)}"><span class="cname">${esc(a.g===VEH_G?a.name+' creative':a.name)}${dt?`<small>${esc(fmtD(dt))}</small>`:''}</span><div class="seg">${CST.map(([v,l])=>`<button type="button" data-st="${v}" class="${s===v?'on '+(v==='Live'?'g':v==='Downloaded'?'a':'p'):''}">${l}</button>`).join('')}</div></div>`}).join('')+'</details>'}).join(''):'<p class="empty">No active assets. Open the Asset library to load this month’s assets.</p>'}
+function campRender(){const C=$('#fields')._camp;if(!C)return;[['print','#camp-print'],['dig','#camp-dig']].forEach(([cat,sel])=>{const el=$(sel);if(!el)return;const L=actAssets().filter(a=>acat(a)===cat),groups=[...new Set(L.map(a=>a.g))];
+ el.innerHTML=L.length?groups.map(g=>{const A=L.filter(a=>a.g===g),live=A.filter(a=>(C[a.id]||{}).st==='Live').length;return `<details class="cgrp" ${live<A.length?'open':''}><summary><b>${esc(g)}</b><span>${live}/${A.length} ${cat==='dig'?'loaded':'printed'}</span><button type="button" class="pf call" data-g="${esc(g)}" data-cat="${cat}">All downloaded</button></summary>`+
+  A.map(a=>{const s=(C[a.id]||{}).st||'Pending',dt=(C[a.id]||{}).d;return `<div class="crow" data-id="${esc(a.id)}"><span class="cname">${esc(a.g===VEH_G?a.name+' creative':a.name)}${dt?`<small>${esc(fmtD(dt))}</small>`:''}</span><div class="seg">${CST.map(([v,l])=>`<button type="button" data-st="${v}" class="${s===v?'on '+(v==='Live'?'g':v==='Downloaded'?'a':'p'):''}">${v==='Live'?(cat==='dig'?'Loaded':'Printed'):l}</button>`).join('')}</div></div>`}).join('')+'</details>'}).join(''):'<p class="empty">No active assets here. Load them in the Asset library.</p>'})}
 $('#fields').addEventListener('click',e=>{const C=$('#fields')._camp;if(!C)return;const b=e.target.closest('[data-st]');if(b){const id=b.closest('.crow').dataset.id;C[id]={st:b.dataset.st,d:today()};campRender();return}
- const ga=e.target.closest('.call');if(ga){e.preventDefault();actAssets().filter(a=>a.g===ga.dataset.g).forEach(a=>{if(((C[a.id]||{}).st||'Pending')==='Pending')C[a.id]={st:'Downloaded',d:today()}});campRender()}});
+ const ga=e.target.closest('.call');if(ga){e.preventDefault();actAssets().filter(a=>a.g===ga.dataset.g&&acat(a)===ga.dataset.cat).forEach(a=>{if(((C[a.id]||{}).st||'Pending')==='Pending')C[a.id]={st:'Downloaded',d:today()}});campRender()}});
 
 
 /* tabs */
@@ -895,6 +930,22 @@ function setTab(k,push){const TABS=['overview','dealers','assets','digital','his
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 window.addEventListener('hashchange',()=>setTab(location.hash.slice(1),false));
 document.addEventListener('click',e=>{const m=$('#menu');if(m&&m.open&&!e.target.closest('#menu'))m.open=false;document.querySelectorAll('details.more[open]').forEach(d=>{if(!e.target.closest('details.more'))d.open=false})});
+
+/* contact card */
+function ctPop(d,btn){const p=$('#ctpop'),tel=String(d.dpPhone||'').replace(/[^\d+]/g,'');
+ p.innerHTML=`<b>${esc(d.branch.replace(/^Hyundai /,''))}</b><small>${esc(d.region)} · ${esc(d.group||'HASA')}</small>
+ <div class="ctl"><span>Dealer principal</span><b>${esc(d.dp||'Not on file')}</b></div>
+ ${d.dpPhone?`<div class="ctl"><span>Mobile</span><a href="tel:${esc(tel)}">${esc(d.dpPhone)}</a><button type="button" class="pf" data-copy="${esc(d.dpPhone)}">Copy</button></div>`:''}
+ ${d.dpEmail?`<div class="ctl"><span>Email</span><a href="mailto:${esc(d.dpEmail)}">${esc(d.dpEmail)}</a><button type="button" class="pf" data-copy="${esc(d.dpEmail)}">Copy</button></div>`:''}
+ ${d.gm?`<div class="ctl"><span>General manager</span><b>${esc(d.gm)}</b></div>`:''}
+ <button type="button" class="pf" data-ctopen="${esc(d.id)}">Open inventory check</button>`;
+ const r=btn.getBoundingClientRect();p.hidden=false;const w=p.offsetWidth;p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';p.style.top=(r.bottom+8)+'px'}
+document.addEventListener('click',async e=>{const p=$('#ctpop');if(!p||p.hidden)return;const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('Copied')}catch(x){}return}
+ const o=e.target.closest('[data-ctopen]');if(o){p.hidden=true;openD(o.dataset.ctopen);return}if(!e.target.closest('#ctpop')&&!e.target.closest('[data-ct]'))p.hidden=true});
+window.addEventListener('scroll',()=>{const p=$('#ctpop');if(p)p.hidden=true},true);
+/* region switch */
+function rsegRender(){const el=$('#rseg');if(!el)return;el.innerHTML=[['','All'],['Gauteng','Gauteng'],['KZN','KZN'],['Western Cape','Western Cape']].map(([v,l])=>`<button type="button" data-rg="${v}" class="${(F.rg||'')===v&&!F.r?'on':''}">${l}</button>`).join('')}
+$('#rseg').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;F.rg=b.dataset.rg;F.r='';saveF();summary();filters();list()});
 /* proofs */
 const KN=Object.fromEntries(KINDS);
 const AD={tv:['tvSt','tvAd'],a0:['a0Type','a0Ad'],bb:['bbHas','bbAd'],nl:['nlVeh','']};
@@ -969,10 +1020,10 @@ $('#xl').addEventListener('click',async()=>{
  try{
  const wb=new ExcelJS.Workbook();wb.creator='Hyundai Retail Marketing';
  const ws=wb.addWorksheet('Register',{views:[{state:'frozen',xSplit:2,ySplit:1}]});
- const cols=[['Region',16],['Branch',26],['TV / digital screens',11],['A0 frames',10],['N-Line spaces',10],['Register status',15],['HQ owner',14],['Last follow-up',14],['A0 poster content',24],['A0 poster detail',26],['Billboard on premises',13],['Billboard type',18],['Billboard size',13],['Advert on billboard',24],['TV content',17],['Advert / TVC on screens',24],['N-Line champion vehicle',18],['Dealer status',14],['Proofs (BB / A0 / NL / TV)',16],['Dealer contact',20],['Phone',15],['Email',26],['Notes',40],['Engagement log',60]];
+ const cols=[['Region',16],['Branch',26],['TV / digital screens',11],['A0 frames',10],['N-Line spaces',10],['Register status',15],['HQ owner',14],['Last follow-up',14],['A0 poster content',24],['A0 poster detail',26],['Billboard on premises',13],['Billboard type',18],['Billboard size',13],['Advert on billboard',24],['TV content',17],['Advert / TVC on screens',24],['N-Line champion vehicle',18],['Dealer status',14],['Proofs (BB / A0 / NL / TV)',16],['Dealer principal',20],['DP mobile',15],['DP email',26],['Notes',40],['Engagement log',60]];
  ws.columns=cols.map(([h,w])=>({header:h,width:w}));
  const dt=s=>s?new Date(s+'T00:00:00Z'):null,pc=(d,k)=>(d.proofs||[]).filter(p=>p.k===k).length,HL={g:'All aligned',a:'In progress',r:'Outstanding',none:'Not started'};
- S.dealers.forEach(d=>ws.addRow([d.region,d.branch,d.screens,d.a0,d.nline,d.reg,d.owner,dt(d.lastContact),d.a0Type,d.a0Ad,d.bbHas,d.bbType,d.bbSize,d.bbAd,d.tvSt,d.tvAd,d.nlVeh,HL[health(d)[0]],['bb','a0','nl','tv'].map(k=>pc(d,k)).join(' / '),d.contact,d.phone,d.email,d.notes,(d.log||[]).map(x=>x.d+': '+x.t).join('\n')]));
+ S.dealers.forEach(d=>ws.addRow([d.region,d.branch,d.screens,d.a0,d.nline,d.reg,d.owner,dt(d.lastContact),d.a0Type,d.a0Ad,d.bbHas,d.bbType,d.bbSize,d.bbAd,d.tvSt,d.tvAd,d.nlVeh,HL[health(d)[0]],['bb','a0','nl','tv'].map(k=>pc(d,k)).join(' / '),d.dp,d.dpPhone,d.dpEmail,d.notes,(d.log||[]).map(x=>x.d+': '+x.t).join('\n')]));
  const hr=ws.getRow(1);hr.height=30;hr.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1B1F25'}};c.alignment={vertical:'middle',wrapText:true}});
  const FILL={g:'FFD9F2E3',a:'FFFBEBC8',r:'FFF8D5CF'};S.dealers.forEach((d,i)=>{const h=health(d)[0];if(FILL[h])ws.getCell('R'+(i+2)).fill={type:'pattern',pattern:'solid',fgColor:{argb:FILL[h]}}});
  const last=S.dealers.length+101,lists={F:REG,I:A0T.filter(Boolean),K:BBH.filter(Boolean),L:BBT.filter(Boolean),O:TVS,Q:NLV.filter(Boolean)};
