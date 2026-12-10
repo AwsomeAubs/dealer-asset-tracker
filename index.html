@@ -489,7 +489,7 @@ const BBC={'Yes':G,'In progress':A,'No':MID,'No plan':DK,'':GR};
 const LOADED='Content loaded on screen';
 const NOTV='No TV on site',NOFRAME='No snapper frame',A0H=['','Snapper frames','On the wall','No posters'],NOPOST='No posters';
 const TVS=['No action yet','Briefed – pending','Content shared',LOADED,NOTV];
-const TVSC={'No action yet':GR,'Briefed – pending':A,'Content shared':'#e0b964',[LOADED]:G,[NOTV]:RD};
+const TVSC={'No action yet':GR,'Briefed – pending':A,'Content shared':'#e0b964',[LOADED]:G,[NOTV]:A};
 let NLV=['','Venue N Line','Creta N Line','Tucson N Line','Grand i10','i20','Venue','Creta','Tucson','Alcazar','Santa Fe','Palisade','Staria','Other'];
 const KINDS=[['bb','Billboard'],['a0','A0 snapper frame'],['nl','N-Line display'],['tv','TV / digital screen']];
 const GROUPS=['HASA','Independent','Motus'];
@@ -580,10 +580,10 @@ function cc(f,d){const v=d[f];switch(f){
  case 'reg':return v==='Confirmed'?'c-g':v==='Pending'?'':'c-a';
  case 'owner':return v?'c-g':'';
  case 'lastContact':return !v?'':(overdue(d)?'c-r':'c-g');
- case 'a0How':return v===NOPOST?'c-r':v?'c-g':'';
- case 'a0Type':return d.a0How===NOPOST?'c-r':(+d.a0||0)===0&&!v?'':isKV(v)?'c-g':v?'c-a':'';
+ case 'a0How':return v===NOPOST?'c-a':v?'c-g':'';
+ case 'a0Type':return d.a0How===NOPOST?'c-a':(+d.a0||0)===0&&!v?'':isKV(v)?'c-g':v?'c-a':'';
  case 'bbHas':return ['Yes','No','No plan'].includes(v)?'c-g':v==='In progress'?'c-a':'';
- case 'tvSt':return v===NOTV?'c-r':v===LOADED?'c-g':['Briefed – pending','Content shared'].includes(v)?'c-a':'';
+ case 'tvSt':return v===NOTV?'c-a':v===LOADED?'c-g':['Briefed – pending','Content shared'].includes(v)?'c-a':'';
  case 'nlVeh':return v?'c-g':'';}return ''}
 const cls=v=>'';
 const opts=(list,v)=>(v&&!list.includes(v)?[v,...list]:list).map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc(o||'Select…')}</option>`).join('');
@@ -880,10 +880,10 @@ $('#fields').addEventListener('change',e=>{const c=e.target.closest&&e.target.cl
 /* brief for the Digital team */
 let BRIEF=[];
 function briefText(items){const lines=[`Hi Digital team,`,``,`Please assist with the following dealer request${items.length>1?'s':''}:`,``];
- items.forEach(([d,r],i)=>{lines.push(`${i+1}. ${d.branch} (${d.region})${r.cat?' – '+r.cat:''}`);if(r.need)lines.push(`   Need / challenge: ${r.need}`);if(r.wish)lines.push(`   DP request: ${r.wish}`);lines.push(`   Raised: ${fmtDY(r.date)}`);lines.push('')});
+ items.forEach(([d,r],i)=>{lines.push(`${i+1}. ${d.branch} (${d.region})${r.cat?' – '+r.cat:''}`);lines.push(`   Dealer principal: ${d.dp||'not on file'}${[d.dpPhone,d.dpEmail].filter(Boolean).length?' ('+[d.dpPhone,d.dpEmail].filter(Boolean).join(', ')+')':''}`);if(r.need)lines.push(`   Need / challenge: ${r.need}`);if(r.wish)lines.push(`   DP request: ${r.wish}`);lines.push(`   Raised: ${fmtDY(r.date)}`);lines.push('')});
  lines.push(`Please let me know timing, or if you need anything from the dealer.`,``,`Kind regards,`,(typeof NAME==='function'&&NAME())||'Aubrey');return lines.join('\n')}
 function openBrief(items,single){BRIEF=items;const txt=briefText(items);$('#btxt').value=txt;$('#bcount').textContent=`${items.length} request${items.length>1?'s':''}`;
- const to=S.settings.digitalEmail||'';$('#bto').value=to;$('#bmail').href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Dealer digital support request'+(items.length>1?'s':'')+' – '+fmtDY(today()))}&body=${encodeURIComponent(txt)}`;
+ const to=S.settings.digitalEmail||'';$('#bto').value=to;$('#bmail').href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Dealer digital support request'+(items.length>1?'s':'')+(items.length===1?' – '+items[0][0].branch.replace(/^Hyundai /,'')+(items[0][0].dp?' (DP: '+items[0][0].dp+')':''):'')+' – '+fmtDY(today()))}&body=${encodeURIComponent(txt)}`;
  $('#bmark').textContent=items.every(([,r])=>r.status!=='Pending')?'Done':'Mark as briefed';$('#bd').showModal()}
 $('#bto').addEventListener('change',e=>{S.settings.digitalEmail=e.target.value.trim();openBrief(BRIEF);touch()});
 $('#bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#btxt').value);toast('Brief copied. Paste it into your email or Teams.')}catch(e){$('#btxt').select();toast('Press Cmd+C to copy the selected brief')}});
