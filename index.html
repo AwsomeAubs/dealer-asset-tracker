@@ -443,10 +443,13 @@ body.public #menu{display:none}
 <dialog id="bd">
  <div class="dh"><h2>Brief for the Digital team</h2><p id="bcount"></p></div>
  <div class="form">
-  <label class="full">Digital team email (saved for next time)<input id="bto" type="email" placeholder="e.g. digital@hyundai.co.za" autocomplete="off"></label>
-  <label class="full">Brief<textarea id="btxt" rows="12"></textarea></label>
+  <label>Digital contact name (saved)<input id="bnm" placeholder="e.g. Tiisetso" autocomplete="off" spellcheck="true"></label>
+  <label>Digital contact email (saved)<input id="bto" type="email" placeholder="e.g. digital@hyundai.co.za" autocomplete="off"></label>
+  <label class="full">CC: dealer principal(s)<input id="bcc" placeholder="Pulled from the dealer card" autocomplete="off"></label>
+  <label class="full">Subject<input id="bsubj" spellcheck="true"></label>
+  <label class="full">Email<textarea id="btxt" rows="16" spellcheck="true" lang="en-ZA"></textarea></label>
  </div>
- <div class="df"><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="bcopy">Copy brief</button><a class="btn" id="bmail" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open as email</a></span><span style="display:flex;gap:10px"><button type="button" id="bclose">Close</button><button type="button" class="pri" id="bmark">Mark as briefed</button></span></div>
+ <div class="df"><span style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="bcopy">Copy brief</button><a class="btn" id="bmail" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open in Outlook</a></span><span style="display:flex;gap:10px"><button type="button" id="bclose">Close</button><button type="button" class="pri" id="bmark">Mark as briefed</button></span></div>
 </dialog>
 <dialog id="libd" class="libd">
  <div class="dh"><h2>Asset library</h2><p>Load this month’s assets once. Switch where each one appears, then Apply: they show in every dealer’s dropdowns and campaign tracking.</p></div>
@@ -879,14 +882,26 @@ $('#fields').addEventListener('change',e=>{const c=e.target.closest&&e.target.cl
  if(e.target.classList.contains('dcat'))r.cat=e.target.value;if(e.target.classList.contains('dst')){digSet(r,e.target.value);digRender()}});
 /* brief for the Digital team */
 let BRIEF=[];
-function briefText(items){const lines=[`Hi Digital team,`,``,`Please assist with the following dealer request${items.length>1?'s':''}:`,``];
- items.forEach(([d,r],i)=>{lines.push(`${i+1}. ${d.branch} (${d.region})${r.cat?' – '+r.cat:''}`);lines.push(`   Dealer principal: ${d.dp||'not on file'}${[d.dpPhone,d.dpEmail].filter(Boolean).length?' ('+[d.dpPhone,d.dpEmail].filter(Boolean).join(', ')+')':''}`);if(r.need)lines.push(`   Need / challenge: ${r.need}`);if(r.wish)lines.push(`   DP request: ${r.wish}`);lines.push(`   Raised: ${fmtDY(r.date)}`);lines.push('')});
- lines.push(`Please let me know timing, or if you need anything from the dealer.`,``,`Kind regards,`,(typeof NAME==='function'&&NAME())||'Aubrey');return lines.join('\n')}
-function openBrief(items,single){BRIEF=items;const txt=briefText(items);$('#btxt').value=txt;$('#bcount').textContent=`${items.length} request${items.length>1?'s':''}`;
- const to=S.settings.digitalEmail||'';$('#bto').value=to;$('#bmail').href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Dealer digital support request'+(items.length>1?'s':'')+(items.length===1?' – '+items[0][0].branch.replace(/^Hyundai /,'')+(items[0][0].dp?' (DP: '+items[0][0].dp+')':''):'')+' – '+fmtDY(today()))}&body=${encodeURIComponent(txt)}`;
- $('#bmark').textContent=items.every(([,r])=>r.status!=='Pending')?'Done':'Mark as briefed';$('#bd').showModal()}
+const digName=()=>(S.settings.digitalName||'').trim()||(()=>{const m=String(S.settings.digitalEmail||'').match(/^([a-z]+?)m?@/i);return /^tiisetsom?@/i.test(S.settings.digitalEmail||'')?'Tiisetso':m?m[1][0].toUpperCase()+m[1].slice(1):'Digital team'})();
+const tidy=t=>{t=String(t||'').replace(/\s+/g,' ').trim().replace(/\bi\b/g,'I').replace(/\s+([,.;:!?])/g,'$1');t=t.replace(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|hyundai|facebook|instagram|tiktok|whatsapp|google|youtube|linkedin)\b/gi,w=>w[0].toUpperCase()+w.slice(1).toLowerCase());if(!t)return '';t=t[0].toUpperCase()+t.slice(1);return /[.!?]$/.test(t)?t:t+'.'};
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'';
+function briefSubject(items){const t=fmtDY(today());if(items.length===1){const[d,r]=items[0];return `Digital support request: ${d.branch}${d.dp?' – '+d.dp+' (DP)':''}${r.cat?' – '+r.cat:''} – ${t}`}const n=new Set(items.map(x=>x[0].id)).size;return `Digital support requests: ${n} dealership${n>1?'s':''} – ${t}`}
+function briefText(items){const nm=digName(),em=S.settings.digitalEmail||'',dps=[...new Map(items.map(([d])=>[d.id,d])).values()].filter(d=>d.dp);
+ const L=[`Good day ${nm},`,``,`I trust you are well.`,``,`We currently need your assistance with the following dealer request${items.length>1?'s':''}:`,``];
+ items.forEach(([d,r],i)=>{L.push(`${i+1}. ${d.branch} (${d.region})`);L.push(`   Dealer principal: ${d.dp||'Not on file'}${d.dpPhone?' | '+d.dpPhone:''}${d.dpEmail?' | '+d.dpEmail:''}`);if(r.cat)L.push(`   Category: ${r.cat}`);if(r.need)L.push(`   Challenge: ${tidy(r.need)}`);if(r.wish)L.push(`   Request: ${tidy(r.wish)}`);L.push(`   Logged: ${fmtDY(r.date)}`);L.push('')});
+ L.push(`Kindly advise on the expected turnaround, or let me know if you need anything further from the dealership.`,``);
+ if(dps.length){L.push(dps.length===1?`${first(dps[0].dp)}, for any future digital or website requests, please feel free to contact ${nm} directly${em?' at '+em:''}. ${nm} will gladly assist you promptly.`:`To the dealer principals copied: for any future digital or website requests, please feel free to contact ${nm} directly${em?' at '+em:''}. ${nm} will gladly assist you promptly.`,``)}
+ L.push(`Kind regards,`,(typeof NAME==='function'&&NAME())||'Aubrey');return L.join('\n')}
+function briefMail(){const to=$('#bto').value.trim(),cc=$('#bcc').value.trim();$('#bmail').href=`mailto:${encodeURIComponent(to)}?${cc?'cc='+encodeURIComponent(cc)+'&':''}subject=${encodeURIComponent($('#bsubj').value)}&body=${encodeURIComponent($('#btxt').value)}`}
+function openBrief(items,single){BRIEF=items;$('#bcount').textContent=`${items.length} request${items.length>1?'s':''}`;
+ $('#bto').value=S.settings.digitalEmail||'';$('#bnm').value=S.settings.digitalName||digName();
+ $('#bcc').value=[...new Set(items.map(([d])=>d.dpEmail).filter(Boolean))].join('; ');
+ $('#bsubj').value=briefSubject(items);$('#btxt').value=briefText(items);briefMail();
+ $('#bmark').textContent=items.every(([,r])=>r.status!=='Pending')?'Done':'Mark as briefed';if(!$('#bd').open)$('#bd').showModal()}
+['#btxt','#bsubj','#bcc'].forEach(x=>$(x).addEventListener('input',briefMail));
+$('#bnm').addEventListener('change',e=>{S.settings.digitalName=e.target.value.trim();openBrief(BRIEF);touch()});
 $('#bto').addEventListener('change',e=>{S.settings.digitalEmail=e.target.value.trim();openBrief(BRIEF);touch()});
-$('#bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#btxt').value);toast('Brief copied. Paste it into your email or Teams.')}catch(e){$('#btxt').select();toast('Press Cmd+C to copy the selected brief')}});
+$('#bcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#btxt').value);toast('Email copied. Paste it into Outlook or Teams.')}catch(e){$('#btxt').select();toast('Press Cmd+C to copy the selected brief')}});
 $('#bclose').addEventListener('click',()=>$('#bd').close());
 $('#bmark').addEventListener('click',()=>{BRIEF.forEach(([d,r])=>{if(r.status==='Pending'){digSet(r,'Briefed');if(!($('#dlg').open&&cur===d))d.log.unshift({d:today(),t:`Digital request briefed: ${r.cat||r.need.slice(0,40)}`})}});$('#bd').close();if($('#dlg').open)digRender();else{all();touch()}toast('Marked as briefed')});
 /* page-level panel */
