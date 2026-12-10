@@ -306,6 +306,7 @@ body.public #menu{display:none}
 .rbar{display:flex;gap:10px;align-items:center;margin:2px 0 10px}.rseg button{min-height:34px;padding:0 16px}
 .step{border:1px solid rgba(160,195,255,.14);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03)}
 .step+.step{margin-top:4px}.sth{margin:0 0 10px!important;font-size:12px!important;letter-spacing:.12em!important;color:#a9c8f5!important;text-transform:uppercase}
+.step[data-s=support]{border:1px solid rgba(190,140,255,.55);background:linear-gradient(150deg,rgba(150,90,255,.22),rgba(90,60,200,.10));box-shadow:0 0 0 1px rgba(190,140,255,.12),0 14px 34px -18px rgba(140,80,255,.7)}.step[data-s=support] .sth{color:#e3ccff!important;font-size:13px!important}.sbadge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#df6150;color:#fff;font-size:11px;letter-spacing:.04em;text-transform:none;vertical-align:1px}
 .step[data-s=print] .sth{color:#7fb8ff!important}.step[data-s=digital] .sth{color:#b2a8f2!important}.step[data-s=tv] .sth{color:#6fd6ef!important}.step[data-s=bb] .sth{color:#f0cc85!important}.step[data-s=nl] .sth{color:#8fe0b4!important}
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.sgrid label{display:grid;gap:4px;font-size:12.5px;color:var(--mut)}.sgrid .full{grid-column:1/-1}
 .csub{margin-top:10px}.csub>b{font-size:12.5px;color:var(--mut);font-weight:500}
@@ -716,9 +717,10 @@ $('#deadline').addEventListener('change',e=>{if(e.target.value){S.settings.deadl
 /* dialog */
 let cur=null,delArm=false;
 const SECS=()=>[
+ ['support','Digital support · start here',[]],
  ['contact','Dealer principal',[['dp','Dealer principal','txt'],['dpPhone','Mobile','txt'],['dpEmail','Email','txt'],['gm','General manager','txt'],['group','Group','sel',GROUPS]]],
  ['print','Step 1 · Print',[['a0How','How are A0 posters displayed?','sel',A0H],['a0','A0 poster spots (frames or wall)','num'],['a0Type','A0 poster showing now','sel',A0T],['a0Ad','Poster detail (e.g. Creta, December offer)','txt']]],
- ['digital','Step 2 · Digital',[]],
+ ['digital','Step 2 · Digital assets',[]],
  ['tv','Step 3 · TV / digital screens',[['screens','Screens on site','num'],['tvSt','Content status','sel',TVS],['tvAd','Advert / TVC showing','txt']]],
  ['bb','Step 4 · Billboard',[['bbHas','Billboard on premises?','sel',BBH],['bbType','Type','sel',BBT],['bbSize','Size (e.g. 6m x 3m)','txt'],['bbAd','Advert showing','txt']]],
  ['nl','Step 5 · N-Line stand',[['nline','N-Line stands','num'],['nlVeh','Champion vehicle this month','sel',NLV]]],
@@ -729,8 +731,8 @@ function openD(id){
  $('#dt').textContent=cur?d.branch:'New dealer';$('#dsub').textContent=cur?`${d.region} · ${(d.proofs||[]).length} proofs · last follow-up ${d.lastContact?fmtD(d.lastContact):'none yet'}`:'Add a dealership to the register';
  const fld=([k,l,t,L])=>{const v=d[k]??'';const inp=t==='sel'?`<select name="${k}">${opts(L,v)}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t==='num'?'number':t==='date'?'date':'text'}" ${t==='num'?'min="0"':''} value="${esc(v)}">`;return `<label class="${t==='area'?'full':''}">${l}${inp}</label>`};
  const tel=String(d.dpPhone||'').replace(/[^\d+]/g,''),quick=cur?`<div class="qact">${tel?`<a class="btn" href="tel:${esc(tel)}">Call ${esc(d.dpPhone)}</a>`:''}${d.dpEmail?`<a class="btn" href="mailto:${esc(d.dpEmail)}">Email</a>`:''}</div>`:'';
- const extra={contact:quick,print:cur?'<div class="csub"><b>Print kit</b><div id="camp-print"></div></div>':'',digital:cur?'<div class="csub"><b>Digital assets loaded</b><div id="camp-dig"></div></div>'+digHTML(d):'<p class="note">Save the dealer first.</p>',nl:cur?`<details class="adet2"><summary>Asset-by-asset audit (optional)</summary>${auditHTML(d)}</details>`:''};
- $('#fields').innerHTML=SECS().map(([k,title,F])=>`<section class="step full" data-s="${k}" ${k==='print'?'id="campsec"':''}><h3 class="sth">${title}</h3>${F.length?`<div class="sgrid">${F.map(fld).join('')}</div>`:''}${extra[k]||''}</section>`).join('')+
+ const extra={contact:quick,print:cur?'<div class="csub"><b>Print kit</b><div id="camp-print"></div></div>':'',support:cur?digHTML(d):'<p class="note">Save the dealer first, then log any digital requests here.</p>',digital:cur?'<div class="csub"><b>Digital assets loaded</b><div id="camp-dig"></div></div>':'<p class="note">Save the dealer first.</p>',nl:cur?`<details class="adet2"><summary>Asset-by-asset audit (optional)</summary>${auditHTML(d)}</details>`:''};
+ $('#fields').innerHTML=SECS().map(([k,title,F])=>`<section class="step full" data-s="${k}" ${k==='print'?'id="campsec"':''}><h3 class="sth">${title}${k==='support'?(n=>n?` <span class="sbadge">${n} open</span>`:'')((d.digital||[]).filter(r=>r.status!=='Solved').length):''}</h3>${F.length?`<div class="sgrid">${F.map(fld).join('')}</div>`:''}${extra[k]||''}</section>`).join('')+
   `<div class="log"><h3 class="ah">Engagement log</h3><div class="logadd"><input id="ln" placeholder="e.g. Called the DP, billboard is a 2-sided pylon"><button type="button" id="la">Add</button></div><ul id="ll">${(d.log||[]).map(x=>`<li><b>${esc(fmtD(x.d))}</b>${esc(x.t)}</li>`).join('')||'<li class="empty">No activity yet.</li>'}</ul></div>`;
  $('#fields')._camp=JSON.parse(JSON.stringify(cur?campOf(cur):{}));campRender();$('#fields')._dig=JSON.parse(JSON.stringify(d.digital||[]));digRender();if(LIVE)$('#fields').querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
  $('#fields').insertAdjacentHTML('beforeend',`<div class="log"><h3 class="ah">Proof of execution</h3><div class="ptiles" id="ptiles"></div></div>`);
@@ -848,8 +850,8 @@ function digCard(r,i){return `<div class="dcard ${dcls(r.status)}" data-i="${i}"
  <label>DP request / wish<textarea class="dwish" rows="2" placeholder="e.g. Wants a December specials video for the showroom screens and socials">${esc(r.wish)}</textarea></label>
  <label>Resolution / notes<input class="dnote" value="${esc(r.note)}" placeholder="e.g. Digital team updated the page on 4 Dec"></label>
  <div class="dbtns"><button type="button" class="pf dbrief">Brief Digital team</button><button type="button" class="pf ddel">Remove</button></div></div>`}
-function digHTML(d){if(!d.id)return '';return `<div class="log" id="digsec"><h3 class="ah">Digital support</h3><p class="note" style="margin:2px 0 8px">Capture the DP's digital needs and wishes, brief the Digital team, and keep the record when it's solved.</p><div id="dlist2"></div><button type="button" class="pf" id="dadd">+ Add request</button></div>`}
-function digRender(){const L=$('#fields')._dig||[];const el=$('#dlist2');if(!el)return;el.innerHTML=L.length?L.map(digCard).join(''):'<p class="empty">No digital requests logged for this dealer yet.</p>'}
+function digHTML(d){if(!d.id)return '';return `<div id="digsec"><p class="note" style="margin:0 0 8px">Start here: anything the DP needs help with (requests, problems, ideas). Brief the Digital team, then mark it solved.</p><div id="dlist2"></div><button type="button" class="pf" id="dadd">+ Add request</button></div>`}
+function digRender(){const L=$('#fields')._dig||[];const el=$('#dlist2');if(!el)return;{const h=$('.step[data-s=support] .sth'),n=L.filter(r=>r.status!=='Solved').length;if(h)h.innerHTML='Digital support · start here'+(n?` <span class="sbadge">${n} open</span>`:'')}el.innerHTML=L.length?L.map(digCard).join(''):'<p class="empty">No digital requests logged for this dealer yet.</p>'}
 function digSet(r,st){r.status=st;if(st==='Briefed'&&!r.briefed)r.briefed=today();if(st==='Solved'&&!r.solved)r.solved=today();if(st==='Pending'){r.briefed='';r.solved=''}if(st==='Briefed')r.solved=''}
 $('#fields').addEventListener('click',e=>{const L=$('#fields')._dig;if(!L)return;
  if(e.target.id==='dadd'){L.unshift({id:'r'+Date.now().toString(36),date:today(),cat:'',need:'',wish:'',status:'Pending',briefed:'',solved:'',note:''});digRender();const t=$('#dlist2 .dneed');if(t)t.focus();return}
