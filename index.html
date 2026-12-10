@@ -170,7 +170,7 @@ body.viewing #rows input,body.viewing #rows select{pointer-events:none;opacity:.
 .ht td,.ht th{white-space:nowrap}.ht tr.hl td{background:#ffffff08}.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#1a8cff33;color:#bcdcff;margin-left:6px}
 @media(max-width:700px){.arow{grid-template-columns:80px minmax(0,1fr) 56px 50px}.arow .aloc,.arow .adet{grid-column:1/-1}}
 
-body.public #xl,body.public #add,body.public #pw,body.public .dlset,body.public .filters,body.public .hleg:not(#dleg),body.public .rohint,body.public #tblwrap,body.public #foot,body.public #proofwall,body.public #catb,body.public #closem,body.public #eh,body.public #rcw{display:none!important}
+body.public #xl,body.public #rep,body.public #attn,body.public #add,body.public #pw,body.public .dlset,body.public .filters,body.public .hleg:not(#dleg),body.public .rohint,body.public #tblwrap,body.public #foot,body.public #proofwall,body.public #catb,body.public #closem,body.public #eh,body.public #rcw{display:none!important}
 
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .dch{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#ffffff08;border:1px solid #34507a}
@@ -297,6 +297,10 @@ body.public #menu{display:none}
 #tbl tr.grp th:first-child{left:0;z-index:5}
 #tbl thead tr:last-child th{top:26px}
 #tbl tr.grp th.g-print{box-shadow:inset 0 2px 0 #1a8cff}#tbl tr.grp th.g-digital{box-shadow:inset 0 2px 0 #7a6fd0}#tbl tr.grp th.g-tv{box-shadow:inset 0 2px 0 #00aad2}#tbl tr.grp th.g-billboard{box-shadow:inset 0 2px 0 #d9a441}#tbl tr.grp th.g-nline{box-shadow:inset 0 2px 0 #34c27a}#tbl tr.grp th.g-engagement{box-shadow:inset 0 2px 0 #8b939e}
+.pmiss{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(223,97,80,.18);border:1px solid rgba(223,97,80,.55);color:#ffb3a8;font-size:11px;font-weight:600;vertical-align:1px}
+.attn{margin:14px 0}.attn .acols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.attn h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.attn h3 b{color:#fff;font-size:14px;margin-left:6px}
+.attn ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:190px;overflow:auto}.attn li button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;padding:7px 10px;border-radius:10px;border:1px solid rgba(160,195,255,.14);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;font:inherit;font-size:13px}.attn li button:hover{background:rgba(255,255,255,.09)}.attn li em{font-style:normal;color:var(--mut);font-size:12px;white-space:nowrap}.attn li em.r{color:#ff9b8c}.attn li em.a{color:#f0cc85}.attn .empty{font-size:13px}
+@media(max-width:900px){.attn .acols{grid-template-columns:1fr}}
 .dcell{display:flex;align-items:center;justify-content:space-between;gap:6px}.dcell>div{display:grid;line-height:1.2}.dcell small{font-size:11.5px;color:var(--mut)}.dcell small.miss{color:#f0cc85}
 .ct{min-height:30px;width:30px;padding:0;border-radius:99px!important;font-size:13px;flex:none}
 [hidden]{display:none!important}
@@ -330,6 +334,7 @@ body.public #menu{display:none}
    <button id="pw" type="button">Proof preview</button>
   <button id="key" type="button" class="pri">🔒 Login</button>
    <details class="menu" id="menu"><summary aria-label="More actions" title="More">⋯</summary><div class="mpop">
+    <button id="rep" type="button">Monthly report</button>
     <button id="xl" type="button">Download Excel</button>
     <button id="add" type="button">Add dealer</button>
     <label class="dlset">Deadline <input type="date" id="deadline"></label>
@@ -344,6 +349,7 @@ body.public #menu{display:none}
 <main class="band"><div class="wrap">
  <section class="tabp" data-tab="overview">
   <div class="donuts" id="donuts"></div>
+  <section class="panel attn" id="attn"></section>
   <div class="two ov">
    <section class="panel">
     <h2><span data-lab="h-region">Progress by region</span></h2>
@@ -502,7 +508,7 @@ function migrate(s){
   if(d.bbHas===undefined)d.bbHas=d.bb>0?'Yes':d.bb===0?'No':'';
   if(d.tvSt===undefined)d.tvSt=['Uploaded & live','Running'].includes(d.screensSt)?LOADED:['Downloaded','Content sent'].includes(d.screensSt)?'Content shared':d.screensSt==='No screen'?NOTV:'No action yet';
   if(d.nlVeh===undefined)d.nlVeh=NLV.includes(d.nlineVeh)?d.nlineVeh:'';
-  if(d.tvSt==='No screen')d.tvSt=NOTV;if(d.a0Type===NOFRAME){d.a0How='On the wall';d.a0Type=''}d.a0How=d.a0How||'';d.proofs=d.proofs||[];d.log=d.log||[];for(const k of['tvAd','a0Ad','bbAd','owner','lastContact'])d[k]=d[k]||'';d.assets=d.assets||{};d.digital=d.digital||[];d.group=d.group||'HASA';d.dp=d.dp||d.contact||'';d.dpPhone=d.dpPhone||d.phone||'';d.dpEmail=d.dpEmail||d.email||'';d.gm=d.gm||'';
+  if(d.tvSt==='No screen')d.tvSt=NOTV;if(d.a0Type===NOFRAME){d.a0How='On the wall';d.a0Type=''}d.a0How=d.a0How||'';d.proofs=d.proofs||[];d.log=d.log||[];for(const k of['tvAd','a0Ad','bbAd','owner','lastContact'])d[k]=d[k]||'';d.assets=d.assets||{};d.digital=d.digital||[];d.group=d.group||'HASA';d.nextVisit=d.nextVisit||'';d.dp=d.dp||d.contact||'';d.dpPhone=d.dpPhone||d.phone||'';d.dpEmail=d.dpEmail||d.email||'';d.gm=d.gm||'';
  }
  s.month=s.month||new Date().toISOString().slice(0,7);s.history=s.history||[];s.settings=s.settings||{};return s}
 migrate(S);
@@ -592,7 +598,15 @@ function ring(title,key,cats,tot,ok,note){let off=0;const done=cats.reduce((a,c)
  return `<div class="dn"><h3 data-lab="dn-${key}" data-def="${esc(title)}"${editMode?' contenteditable="true" spellcheck="false"':''}>${esc(lab('dn-'+key,title))}</h3><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="${DK}" stroke-width="12"/>${arcs}</svg><div><b>${tot?pct+'%':'–'}</b><small>${done} done</small>${prog?`<small>${prog} in progress</small>`:''}</div></div>
  <ul class="dl">${cats.filter((v,i)=>v[1]||i===0).map(([l,v,c])=>`<li><i style="background:${c}"></i><span>${esc(l)}</span><em>${v}</em></li>`).join('')}</ul>${note?`<p class="dnote">${esc(note)}</p>`:''}</div>`}
 
-function summary(){
+function attnRender(){const el=$('#attn');if(!el)return;const D=S.dealers,t=today(),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10),nm=d=>esc(d.branch.replace(/^Hyundai /,''));
+ const due=D.filter(d=>d.nextVisit&&d.nextVisit<=wk).sort((a,b)=>a.nextVisit.localeCompare(b.nextVisit));
+ const pm=D.map(d=>[d,proofGaps(d)]).filter(x=>x[1].length);
+ const dg=D.flatMap(d=>(d.digital||[]).filter(r=>r.status!=='Solved').map(r=>[d,r]));
+ const li=(id,a,b,c='')=>`<li><button type="button" data-aopen="${esc(id)}"><span>${a}</span><em class="${c}">${b}</em></button></li>`;
+ el.innerHTML=`<div class="acols"><div><h3>Visits due this week<b>${due.length}</b></h3><ul>${due.map(d=>li(d.id,nm(d),d.nextVisit<t?'Overdue · '+fmtD(d.nextVisit):d.nextVisit===t?'Today':fmtD(d.nextVisit),d.nextVisit<t?'r':d.nextVisit===t?'a':'')).join('')||'<li class="empty">Nothing due. Set a next visit in the dealer card.</li>'}</ul></div>
+ <div><h3>Proof missing<b>${pm.length}</b></h3><ul>${pm.map(([d,g])=>li(d.id,nm(d),'No photo: '+g.join(', '),'r')).join('')||'<li class="empty">Every live item has a photo.</li>'}</ul></div>
+ <div><h3>Open digital requests<b>${dg.length}</b></h3><ul>${dg.map(([d,r])=>li(d.id,nm(d),esc(r.status||'Pending')+(r.cat?' · '+esc(r.cat):''),r.status==='Briefed'?'a':'r')).join('')||'<li class="empty">No open requests.</li>'}</ul></div></div>`}
+function summary(){attnRender();
  const D=S.dealers,n=D.length,sum=k=>D.reduce((a,d)=>a+(+d[k]||0),0),w=(f,pred)=>D.filter(pred).reduce((a,d)=>a+(+d[f]||0),0);
  const conf=D.filter(d=>d.reg==='Confirmed').length;
  const dl=Math.ceil((new Date(S.settings.deadline+'T00:00')-new Date(today()+'T00:00'))/864e5);
@@ -625,9 +639,10 @@ function summary(){
 }
 
 const num=(f,v)=>`<input type="number" min="0" inputmode="numeric" data-f="${f}" value="${esc(v??'')}" placeholder="?" aria-label="${f}">`;
+function proofGaps(d){const has=k=>(d.proofs||[]).some(p=>p.k===k),g=[];if(d.tvSt===LOADED&&(+d.screens||0)>0&&!has('tv'))g.push('TV');if(isKV(d.a0Type)&&(+d.a0||0)>0&&!has('a0'))g.push('A0');if(d.nlVeh&&(+d.nline||0)>0&&!has('nl'))g.push('N-Line');return g}
 function row(d){const [h,ht]=health(d),od=overdue(d),a=audit(d),an=a.tv.n+a.a0.n+a.nl.n,cp=campCat(d,'print'),cd=campCat(d,'dig'),o=digOpen(d),sv=(d.digital||[]).length-o;
  const chip=(c,lbl,attr)=>c.n?`<button type="button" class="pf aud ${c.live===c.n?'c-g':(c.live||c.dl)?'c-a':''}" ${attr}>${c.live}/${c.n} ${lbl}</button>`:'<span class="empty">–</span>';
- return `<tr data-id="${esc(d.id)}" class="h-${h}"><td title="${esc(ht)}"><div class="dcell"><div><button class="bn" data-open type="button">${esc(d.branch.replace(/^Hyundai /,''))}</button>${d.dp?`<small>${esc(d.dp)}</small>`:'<small class="miss">No DP on file</small>'}</div><button type="button" class="ct" data-ct title="Contact ${esc(d.dp||'')}" aria-label="Contact">☎</button></div></td><td>${esc(d.region)}</td>
+ return `<tr data-id="${esc(d.id)}" class="h-${h}"><td title="${esc(ht)}"><div class="dcell"><div><button class="bn" data-open type="button">${esc(d.branch.replace(/^Hyundai /,''))}${(g=>g.length?` <span class="pmiss" title="Marked live, no photo yet: ${esc(g.join(', '))}">📷 ${g.length}</span>`:'')(proofGaps(d))}</button>${d.dp?`<small>${esc(d.dp)}</small>`:'<small class="miss">No DP on file</small>'}</div><button type="button" class="ct" data-ct title="Contact ${esc(d.dp||'')}" aria-label="Contact">☎</button></div></td><td>${esc(d.region)}</td>
  <td><select data-f="a0How" class="${cc('a0How',d)}">${opts(A0H,d.a0How)}</select></td>
  <td class="n">${num('a0',d.a0)}</td>
  <td><select data-f="a0Type" class="${cc('a0Type',d)}" title="${esc(d.a0Ad)}">${opts(A0T,d.a0Type)}</select></td>
@@ -724,7 +739,7 @@ const SECS=()=>[
  ['tv','Step 3 · TV / digital screens',[['screens','Screens on site','num'],['tvSt','Content status','sel',TVS],['tvAd','Advert / TVC showing','txt']]],
  ['bb','Step 4 · Billboard',[['bbHas','Billboard on premises?','sel',BBH],['bbType','Type','sel',BBT],['bbSize','Size (e.g. 6m x 3m)','txt'],['bbAd','Advert showing','txt']]],
  ['nl','Step 5 · N-Line stand',[['nline','N-Line stands','num'],['nlVeh','Champion vehicle this month','sel',NLV]]],
- ['eng','Engagement & notes',[['reg','Register status','sel',REG],['owner','HQ owner','txt'],['lastContact','Last follow-up','date'],['branch','Dealer name','txt'],['region','Region','txt'],['notes','Notes','area']]]];
+ ['eng','Engagement & notes',[['reg','Register status','sel',REG],['owner','HQ owner','txt'],['lastContact','Last follow-up','date'],['nextVisit','Next visit / call','date'],['branch','Dealer name','txt'],['region','Region','txt'],['notes','Notes','area']]]];
 function fieldsFlat(){return SECS().flatMap(s=>s[2])}
 function openD(id){
  cur=id?S.dealers.find(d=>d.id===id):null;const d=cur||{region:F.r||'',branch:'',screens:0,a0:0,nline:0,reg:'Pending',a0Type:'',bbHas:'',tvSt:'No action yet',nlVeh:'',owner:'',lastContact:'',proofs:[],log:[]};
@@ -956,6 +971,35 @@ document.addEventListener('click',async e=>{const p=$('#ctpop');if(!p||p.hidden)
  if(e.target.closest('#ctpop a')){setTimeout(ctClose,150);return}
  const o=e.target.closest('[data-ctopen]');if(o){ctClose();openD(o.dataset.ctopen);return}if(!e.target.closest('#ctpop')&&!e.target.closest('[data-ct]'))ctClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ctClose()});
+$('#attn').addEventListener('click',e=>{const b=e.target.closest('[data-aopen]');if(b)openD(b.dataset.aopen)});
+function reportHTML(){const D=S.dealers,n=D.length,t=today(),R2=x=>esc(String(x)),nm=d=>esc(d.branch.replace(/^Hyundai /,''));
+ const hc=D.reduce((a,d)=>(a[health(d)[0]]++,a),{g:0,a:0,r:0,none:0}),conf=D.filter(d=>d.reg==='Confirmed').length;
+ const dl=Math.ceil((new Date(S.settings.deadline+'T00:00')-new Date(t+'T00:00'))/864e5);
+ const regs=[...new Set(D.map(d=>d.region))].sort();
+ const agg=g=>{const sum=k=>g.reduce((a,d)=>a+(+d[k]||0),0);return{n:g.length,conf:g.filter(d=>d.reg==='Confirmed').length,al:g.filter(d=>health(d)[0]==='g').length,tv:sum('screens'),tvl:g.filter(d=>d.tvSt===LOADED).reduce((a,d)=>a+(+d.screens||0),0),a0:sum('a0'),kv:g.filter(d=>isKV(d.a0Type)).reduce((a,d)=>a+(+d.a0||0),0),bb:g.filter(d=>d.bbHas==='Yes').length,nl:sum('nline'),nlv:g.filter(d=>d.nlVeh&&(+d.nline||0)>0).reduce((a,d)=>a+(+d.nline||0),0),notv:g.filter(d=>d.tvSt===NOTV).length,nop:g.filter(d=>d.a0How===NOPOST).length}};
+ const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';const T=agg(D);
+ const rowR=(l,x,b)=>`<tr${b?' class="tot"':''}><td>${l}</td><td>${x.n}</td><td>${x.conf}</td><td>${x.al}</td><td>${x.tvl}/${x.tv} <small>${pct(x.tvl,x.tv)}</small></td><td>${x.kv}/${x.a0} <small>${pct(x.kv,x.a0)}</small></td><td>${x.nlv}/${x.nl}</td><td>${x.bb}</td><td>${x.notv}</td><td>${x.nop}</td></tr>`;
+ const dig=D.flatMap(d=>(d.digital||[]).map(r=>[d,r])),dc=s=>dig.filter(x=>(x[1].status||'Pending')===s).length;
+ const pm=D.map(d=>[d,proofGaps(d)]).filter(x=>x[1].length),gapsTV=D.filter(d=>d.tvSt===NOTV),gapsA0=D.filter(d=>d.a0How===NOPOST);
+ const wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10),due=D.filter(d=>d.nextVisit&&d.nextVisit<=wk).sort((a,b)=>a.nextVisit.localeCompare(b.nextVisit));
+ const list=(arr,f)=>arr.length?`<ul>${arr.map(f).join('')}</ul>`:'<p class="none">None</p>';
+ const kpi=(v,l)=>`<div class="k"><b>${v}</b><span>${l}</span></div>`;
+ return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dealer asset report · ${R2(mLabel(S.month))}</title><style>
+ *{box-sizing:border-box}body{font:13px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0f1b2d;margin:0;background:#f3f6fa}.pg{max-width:980px;margin:0 auto;padding:32px 36px;background:#fff}
+ header{border-bottom:3px solid #002c5f;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}h1{margin:0;font-size:22px;color:#002c5f}header p{margin:2px 0 0;color:#5a6b80}.dl{text-align:right}.dl b{font-size:26px;color:#002c5f;display:block;line-height:1}
+ .ks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 20px}.k{border:1px solid #d9e2ee;border-radius:10px;padding:10px 12px}.k b{display:block;font-size:20px;color:#002c5f}.k span{color:#5a6b80;font-size:12px}
+ h2{font-size:14px;color:#002c5f;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.06em}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 8px;border-bottom:1px solid #e4eaf2;text-align:left}th{background:#eef3f9;color:#33465e;font-weight:600}td small{color:#7a8aa0}tr.tot td{font-weight:700;background:#f7f9fc}
+ .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cols ul{margin:0;padding-left:18px}.none{color:#7a8aa0;margin:0}.bar{position:fixed;top:12px;right:12px}.bar button{padding:8px 16px;border-radius:8px;border:0;background:#002c5f;color:#fff;font-weight:600;cursor:pointer}
+ @media print{.bar{display:none}body{background:#fff}.pg{padding:0}}</style></head><body><div class="bar"><button onclick="print()">Print / Save PDF</button></div><div class="pg">
+ <header><div><h1>Dealer brand asset rollout</h1><p>${R2((S.settings.catalog&&S.settings.catalog.campaign)||'Progress. Driven by Hyundai')} · Monthly report · ${R2(mLabel(S.month))} · Generated ${new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'})}</p></div><div class="dl"><b>${dl}</b>${dl<0?'days past':'days to'} deadline</div></header>
+ <div class="ks">${kpi(`${conf}/${n}`,'Registers confirmed')}${kpi(`${hc.g}/${n}`,'Fully aligned')}${kpi(pct(T.tvl,T.tv),'TV screens with content loaded')}${kpi(pct(T.kv,T.a0),'A0 spots on latest KV')}${kpi(dc('Pending')+dc('Briefed'),'Open digital requests')}</div>
+ <h2>Progress by region</h2><table><thead><tr><th>Region</th><th>Dealers</th><th>Confirmed</th><th>Aligned</th><th>TV loaded</th><th>A0 on KV</th><th>N-Line set</th><th>Billboards</th><th>No TV</th><th>No posters</th></tr></thead><tbody>${regs.map(r=>rowR(R2(r),agg(D.filter(d=>d.region===r)))).join('')}${rowR('Total',T,1)}</tbody></table>
+ <h2>Dealer status</h2><p>${hc.g} fully aligned · ${hc.a} in progress · ${hc.r} outstanding (no follow-up in 14+ days) · ${hc.none} not started</p>
+ <h2>Gaps to resolve</h2><div class="cols"><div><b>No TV on site (${gapsTV.length})</b>${list(gapsTV,d=>`<li>${nm(d)} <small>${R2(d.region)}</small></li>`)}</div><div><b>No posters (${gapsA0.length})</b>${list(gapsA0,d=>`<li>${nm(d)} <small>${R2(d.region)}</small></li>`)}</div><div><b>Live, photo missing (${pm.length})</b>${list(pm,([d,g])=>`<li>${nm(d)} <small>${R2(g.join(', '))}</small></li>`)}</div></div>
+ <h2>Digital support</h2><p>${dc('Pending')} pending · ${dc('Briefed')} briefed · ${dc('Solved')} solved</p>${list(dig.filter(x=>(x[1].status||'Pending')!=='Solved'),([d,r])=>`<li><b>${nm(d)}</b> · ${R2(r.status||'Pending')}${r.cat?' · '+R2(r.cat):''}${r.need?' — '+R2(r.need):''}</li>`)}
+ <h2>Visits due in the next 7 days</h2>${list(due,d=>`<li>${nm(d)} · ${R2(fmtD(d.nextVisit))}${d.nextVisit<t?' (overdue)':''}${d.dp?' · '+R2(d.dp):''}</li>`)}
+ </div></body></html>`}
+$('#rep').addEventListener('click',()=>{const m=$('#menu');if(m)m.open=false;const html=reportHTML(),url=URL.createObjectURL(new Blob([html],{type:'text/html'}));const w2=window.open(url,'_blank');if(!w2){const a=document.createElement('a');a.href=url;a.download=`Dealer-asset-report-${S.month}.html`;document.body.appendChild(a);a.click();a.remove();toast('Report downloaded – open it and choose Print / Save PDF')}setTimeout(()=>URL.revokeObjectURL(url),60000)});
 window.addEventListener('blur',()=>setTimeout(ctClose,0));
 window.addEventListener('scroll',e=>{if(e.target&&e.target.closest&&e.target.closest('#ctpop'))return;ctClose()},true);
 /* region switch */
@@ -1035,16 +1079,16 @@ $('#xl').addEventListener('click',async()=>{
  try{
  const wb=new ExcelJS.Workbook();wb.creator='Hyundai Retail Marketing';
  const ws=wb.addWorksheet('Register',{views:[{state:'frozen',xSplit:2,ySplit:1}]});
- const cols=[['Region',16],['Branch',26],['TV / digital screens',11],['A0 poster spots',10],['N-Line spaces',10],['Register status',15],['HQ owner',14],['Last follow-up',14],['A0 poster content',24],['A0 poster detail',26],['Billboard on premises',13],['Billboard type',18],['Billboard size',13],['Advert on billboard',24],['TV content',17],['Advert / TVC on screens',24],['N-Line champion vehicle',18],['Dealer status',14],['Proofs (BB / A0 / NL / TV)',16],['Dealer principal',20],['DP mobile',15],['DP email',26],['Notes',40],['Engagement log',60],['A0 display',16]];
+ const cols=[['Region',16],['Branch',26],['TV / digital screens',11],['A0 poster spots',10],['N-Line spaces',10],['Register status',15],['HQ owner',14],['Last follow-up',14],['A0 poster content',24],['A0 poster detail',26],['Billboard on premises',13],['Billboard type',18],['Billboard size',13],['Advert on billboard',24],['TV content',17],['Advert / TVC on screens',24],['N-Line champion vehicle',18],['Dealer status',14],['Proofs (BB / A0 / NL / TV)',16],['Dealer principal',20],['DP mobile',15],['DP email',26],['Notes',40],['Engagement log',60],['A0 display',16],['Next visit',14],['Proof missing',18]];
  ws.columns=cols.map(([h,w])=>({header:h,width:w}));
  const dt=s=>s?new Date(s+'T00:00:00Z'):null,pc=(d,k)=>(d.proofs||[]).filter(p=>p.k===k).length,HL={g:'All aligned',a:'In progress',r:'Outstanding',none:'Not started'};
- S.dealers.forEach(d=>ws.addRow([d.region,d.branch,d.screens,d.a0,d.nline,d.reg,d.owner,dt(d.lastContact),d.a0Type,d.a0Ad,d.bbHas,d.bbType,d.bbSize,d.bbAd,d.tvSt,d.tvAd,d.nlVeh,HL[health(d)[0]],['bb','a0','nl','tv'].map(k=>pc(d,k)).join(' / '),d.dp,d.dpPhone,d.dpEmail,d.notes,(d.log||[]).map(x=>x.d+': '+x.t).join('\n'),d.a0How||'']));
+ S.dealers.forEach(d=>ws.addRow([d.region,d.branch,d.screens,d.a0,d.nline,d.reg,d.owner,dt(d.lastContact),d.a0Type,d.a0Ad,d.bbHas,d.bbType,d.bbSize,d.bbAd,d.tvSt,d.tvAd,d.nlVeh,HL[health(d)[0]],['bb','a0','nl','tv'].map(k=>pc(d,k)).join(' / '),d.dp,d.dpPhone,d.dpEmail,d.notes,(d.log||[]).map(x=>x.d+': '+x.t).join('\n'),d.a0How||'',dt(d.nextVisit),proofGaps(d).join(', ')]));
  const hr=ws.getRow(1);hr.height=30;hr.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1B1F25'}};c.alignment={vertical:'middle',wrapText:true}});
  const FILL={g:'FFD9F2E3',a:'FFFBEBC8',r:'FFF8D5CF'};S.dealers.forEach((d,i)=>{const h=health(d)[0];if(FILL[h])ws.getCell('R'+(i+2)).fill={type:'pattern',pattern:'solid',fgColor:{argb:FILL[h]}}});
  const last=S.dealers.length+101,lists={F:REG,I:A0T.filter(Boolean),K:BBH.filter(Boolean),L:BBT.filter(Boolean),O:TVS,Q:NLV.filter(Boolean)};
  for(let r=2;r<=last;r++){for(const[c,Ls]of Object.entries(lists))ws.getCell(c+r).dataValidation={type:'list',allowBlank:true,formulae:['"'+Ls.join(',')+'"']};
   const x=ws.getCell('H'+r);x.numFmt='dd mmm yyyy';x.dataValidation={type:'date',operator:'greaterThan',allowBlank:true,formulae:[new Date(Date.UTC(2020,0,1))],showErrorMessage:true,errorTitle:'Date',error:'Enter a date, e.g. 2026-12-03'}}
- ws.autoFilter={from:'A1',to:'Y1'};
+ ws.autoFilter={from:'A1',to:'AA1'};ws.getColumn(26).numFmt='dd mmm yyyy';
  const sm=wb.addWorksheet('Summary');sm.columns=[['Region',18],['Dealers',10],['Confirmed',11],['TV screens',11],['A0 frames',11],['N-Line spaces',12],['Dealers with billboard',14],['TV screens content loaded',15],['A0 frames on latest KV',15],['N-Line spaces with vehicle',15],['Dealers all aligned',13]].map(([h,w])=>({header:h,width:w}));
  const regs=[...new Set(S.dealers.map(d=>d.region))];const RR='Register!';
  regs.forEach((g,i)=>{const r=i+2,D=S.dealers.filter(d=>d.region===g),s2=(k,pred)=>D.filter(pred||(()=>true)).reduce((a,d)=>a+(+d[k]||0),0);
